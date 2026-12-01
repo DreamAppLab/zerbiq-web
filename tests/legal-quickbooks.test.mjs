@@ -76,7 +76,7 @@ test('every Section cross-reference in the Terms and the Privacy Policy points a
 
 test('both legal documents carry their dates and only the support contact', () => {
   assert.match(terms, /Effective Date: November 24, 2026/);
-  assert.match(privacy, /Last Updated: November 25, 2026/);
+  assert.match(privacy, /Last Updated: December 1, 2026/);
   assert.match(privacy, /Effective Date: November 24, 2026/);
   for (const text of [terms, privacy]) {
     const emails = new Set((text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []).map((e) => e.replace(/\.$/, '')));
@@ -92,4 +92,13 @@ test('privacy Section 7 discloses the Crisp chat cookies and Terms 18.14 ends at
   assert.match(sec7, /zerbiq\.com\/legal\/subprocessors/);
   assert.match(terms, /Section 18\.14 Contact\./);
   assert.doesNotMatch(terms, /The current terms identify/);
+});
+
+test('privacy Sections 8 and 11 keep text-message consent and opt-out records for four years', () => {
+  const sec11 = privacy.split(/11\. Data Retention/)[1].split(/12\. Your Privacy Rights/)[0];
+  assert.match(sec11, /except as stated in this Section 11/);
+  assert.match(sec11, /records of text-message consent and opt-outs \(who agreed to receive texts or opted out, when, and how\) are kept for four \(4\) years after the account is closed/);
+  assert.match(sec11, /not sold or shared for marketing and are used only for compliance/);
+  const sec8 = privacy.split(/8\. Text Messages \(SMS\)/)[1].split(/9\. QuickBooks/)[0];
+  assert.match(sec8, /four \(4\) years after an account is closed, as described in Section 11/);
 });

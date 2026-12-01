@@ -1,3 +1,21 @@
+# Update, December 1, 2026 (SMS consent and opt-out record retention)
+
+Owner decision (Eddie, November 30, 2026): Zerbiq keeps records of text-message consent and opt-outs for four (4) years after a company closes its account, because carriers and regulators strongly advise (or require) it. Before this, the Privacy Policy said account data is deleted within 30 days of cancellation with no exception for these records. Please review the wording.
+
+Lines changed:
+
+- Privacy Policy "Last Updated" is now December 1, 2026 (Effective Date stays November 24, 2026, matching the November 25 convention for later edits).
+- Privacy Policy Section 11 (Data Retention), item (a): "...unless you request earlier deletion, except as stated in this Section 11 (including item (f) below);"
+- Privacy Policy Section 11, new item (f), added after item (e): "(f) records of text-message consent and opt-outs (who agreed to receive texts or opted out, when, and how) are kept for four (4) years after the account is closed, to document consent and to honor opt-outs. These records are not sold or shared for marketing and are used only for compliance." Item (d) now ends with ";" and "and" moved to before (f).
+- Privacy Policy Section 8 (Text Messages), added at the end of the first paragraph: "We keep records of text-message consent and opt-outs for four (4) years after an account is closed, as described in Section 11."
+- Data Processing Agreement (app/legal/dpa/content.js), Exhibit, security item D: after "deleted within thirty (30) days after the Services end unless law requires otherwise," added "except that records of text-message consent and opt-outs are kept for four (4) years after the account is closed to document consent and honor opt-outs (not sold or shared for marketing; used only for compliance),".
+
+Checked and not changed: Terms Section 7.9 and Section 15 (e) only say Zerbiq "may" retain or delete Customer Data after 30 days, "subject to applicable law ... and legal-compliance needs", so they do not promise blanket deletion. DPA Section 11.2 ("unless law requires or permits") and 11.4 are left as is. Subprocessor page has no deletion claim.
+
+Points for you: (1) whether the Terms (7.9) and DPA (11.2/11.4) should name this four-year retention expressly; (2) whether the four-year period should be stated as a legal requirement or a carrier/regulator recommendation. The PDFs in public/legal (Privacy Policy and Data Processing Addendum) were NOT rebuilt and still show the old text until regenerated.
+
+---
+
 # Update, November 26, 2026 (blog admin page retired)
 
 - On November 26, 2026, the staff-only blog admin page (/admin/blog) was removed. It used Firebase sign-in (Google sign-in) and loaded the Quill editor stylesheet from cdn.quilljs.com.
