@@ -1,4 +1,4 @@
-import { PRIMARY_CTA_LABEL, SIGNUP_HREF, TRIAL_NOTE } from '@/lib/siteConfig.mjs';
+import { DEMO_URL, PRIMARY_CTA_LABEL, SIGNUP_HREF, TRIAL_NOTE } from '@/lib/siteConfig.mjs';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PricingCards from '@/components/PricingCards';
@@ -13,9 +13,6 @@ export const metadata = pageMetadata({
     'Zerbiq is the field service operations platform for owner-operators. Schedule jobs, dispatch crews, invoice customers, and manage your whole operation from one screen.',
   path: '/',
 });
-
-const DEMO_URL = 'https://calendly.com/zerbiq-demos/30min';
-
 
 const PLAN_GROUPS = groupByBadge(ALL_FEATURES);
 

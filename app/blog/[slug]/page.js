@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { categoryStyle } from '@/lib/categories';
+import { DEMO_URL } from '@/lib/siteConfig.mjs';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BlogInline from '@/components/BlogInline';
@@ -22,8 +23,6 @@ import {
 // demand once its date arrives and then cached for an hour.
 export const revalidate = 3600;
 export const dynamicParams = true;
-
-const DEMO_URL = 'https://calendly.com/zerbiq-demos/30min';
 
 export function generateStaticParams() {
   // Only posts whose date has arrived are built up front. A scheduled post is a 404 until
