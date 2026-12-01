@@ -295,40 +295,22 @@ export default function PricingCards() {
         {PLANS.map((plan) => (
           <div
             key={plan.name}
-            className={`pricing-card${plan.popular ? ' card-popular' : ''}`}
+            className="pricing-card"
             style={{
               background: 'var(--color-raised)',
-              border: plan.popular
-                ? '2px solid var(--color-primary)'
-                : '1px solid var(--color-white-10)',
+              border: '1px solid var(--color-white-10)',
               borderRadius: 12,
               padding: '22px 16px',
               position: 'relative',
               minWidth: 0,
             }}
           >
-            {plan.badge && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: -13,
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  background: 'var(--color-primary)',
-                  color: '#fff',
-                  borderRadius: 20,
-                  padding: '4px 14px',
-                  fontSize: 12,
-                  fontWeight: 700,
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                {plan.badge}
-              </div>
-            )}
 
             <div>
             <h3 style={{ fontWeight: 800, fontSize: 20, margin: '0 0 4px' }}>{plan.name}</h3>
+            {plan.buyer && (
+              <p style={{ color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, margin: '0 0 6px' }}>{plan.buyer}</p>
+            )}
             <p
               style={{
                 color: 'var(--color-white-60)',
@@ -409,7 +391,7 @@ export default function PricingCards() {
             {plan.ctaExternal ? (
               <a
                 href={plan.ctaHref}
-                className={plan.popular ? 'btn-cta-filled' : 'btn-cta-ghost'}
+                className={'btn-cta-filled'}
               >
                 {plan.cta}
                 {plan.ctaNote && <span className="btn-cta-note">{plan.ctaNote}</span>}
@@ -417,7 +399,7 @@ export default function PricingCards() {
             ) : (
               <Link
                 href={plan.ctaHref}
-                className={plan.popular ? 'btn-cta-filled' : 'btn-cta-ghost'}
+                className={'btn-cta-filled'}
               >
                 {plan.cta}
                 {plan.ctaNote && <span className="btn-cta-note">{plan.ctaNote}</span>}

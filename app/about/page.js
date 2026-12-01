@@ -40,6 +40,7 @@ export default function AboutPage() {
             'Zerbiq was founded by field service operators. We ran crews. We built routes. We managed subcontractors, tracked equipment, handled no-shows, chased payments, and grew the business until it was time for us to move on to our next adventure... Zerbiq! We used every major platform on the market and found the same problem everywhere: the software was built for the software company, not for us.',
             'Too complicated for the office staff. Too clunky for the techs in the field. Too expensive once your team grew past a handful of people. And never quite right — always missing the one thing you actually needed, always requiring a workaround.',
             'So we built Zerbiq from the inside out. Every screen, every workflow, every feature started with one question: what does a service business operator actually need on a Tuesday afternoon when everything is on fire?',
+            'I\'m Eddie Skehan, the founder, and I build Zerbiq in public. You can see what changed and when on the changelog, and you can email me directly at eddie@zerbiq.com.',
             'We don\'t claim to be perfect. We\'re still building. But we do claim this: we understand your business because we lived it. And that makes all the difference.',
           ].map((para, i) => (
             <p

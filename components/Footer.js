@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import ZIcon from './ZIcon';
 import ZerbiqBrand from '@/components/ZerbiqBrand';
-import { SIGN_IN_HREF, SUPPORT_EMAIL, activeStoreLinks } from '@/lib/siteConfig.mjs';
+import { SIGN_IN_HREF, SUPPORT_EMAIL, FOUNDER_NAME, FOUNDER_EMAIL, FOUNDER_EMAIL_HREF, activeStoreLinks } from '@/lib/siteConfig.mjs';
 
 export default function Footer() {
   const storeLinks = activeStoreLinks();
@@ -52,6 +52,10 @@ export default function Footer() {
             <p style={{ color: 'var(--color-white-60)', fontSize: 14, margin: 0 }}>
               Built for the field. Loved by the office.
             </p>
+            <p style={{ color: 'var(--color-white-60)', fontSize: 13, margin: '10px 0 0', maxWidth: 320, lineHeight: 1.5 }}>
+              Built by {FOUNDER_NAME}, a former service business operator. Questions?{' '}
+              <a href={FOUNDER_EMAIL_HREF} className="link-muted" style={{ textDecoration: 'underline' }}>{FOUNDER_EMAIL}</a>
+            </p>
           </div>
 
           {/* Nav links */}
@@ -77,6 +81,9 @@ export default function Footer() {
             </Link>
             <Link href="/blog" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Blog
+            </Link>
+            <Link href="/changelog" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+              Changelog
             </Link>
             <a
               href={SIGN_IN_HREF}

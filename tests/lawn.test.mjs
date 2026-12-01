@@ -115,7 +115,7 @@ test('sign-up links: Solo and Core cards and every Start free trial go to the ap
   const signups = hrefs.filter((h) => h.startsWith(SIGNUP_HREF));
   assert.ok(signups.length >= 4, 'header, code block, two cards');
   assert.ok(signups.every((h) => !h.includes('setup=')), 'no code before the visitor types one');
-  assert.ok(text.includes('Sign Up for Solo') && text.includes('Sign Up for Core'), 'card buttons say which plan');
+  assert.ok(text.includes('Start Free Trial for Solo') && text.includes('Start Free Trial for Core'), 'card buttons say which plan');
 });
 
 test('setup code field: labelled, numeric keypad, LAWN- shown, no claim that a code is valid', () => {

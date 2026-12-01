@@ -6,9 +6,9 @@ import { BADGE, FEATURE_GATE, gateToBadge, PAYMENT_PROCESSORS_NOTE, AI_ASSISTANT
 import { pageMetadata } from '@/lib/seo.mjs';
 
 export const metadata = pageMetadata({
-  title: 'Every feature your field service business needs — Zerbiq',
+  title: 'Field Service Features: Dispatch, Invoicing, CRM | Zerbiq',
   description:
-    'Route management, job tracking, invoicing, email and optional texting, team management, CRM, and 40+ features — all in one field service platform.',
+    'Scheduling, dispatch, route management, invoicing, customer CRM and a customer portal for service companies. See every feature and the plan it comes with.',
   path: '/features',
 });
 
@@ -42,6 +42,8 @@ const INTRO_FEATURES = [
 // ---------------------------------------------------------------------------
 // Feature groups — 44 sections in specified order with group labels
 // ---------------------------------------------------------------------------
+
+const groupSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const FEATURE_GROUPS = [
   {
@@ -750,7 +752,7 @@ export default function FeaturesPage() {
               className="features-banner-heading"
               style={{ fontWeight: 900, fontSize: 'clamp(22px, 3.5vw, 40px)', letterSpacing: '-0.03em', margin: '0 0 12px', lineHeight: 1.2, position: 'relative' }}
             >
-              <span style={{ display: 'block', textDecoration: 'underline', textDecorationColor: '#fff' }}>Priced per company.</span>
+              <span style={{ display: 'block', textDecoration: 'underline', textDecorationColor: '#fff' }}>Priced per company.{' '}</span>
               <span style={{ display: 'block' }}>
                 <span style={{ color: '#3D5CFF' }}>Not per person</span>
                 <span style={{ background: 'linear-gradient(to bottom, #ffffff 50%, #3D5CFF 50%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>!</span>
@@ -764,8 +766,8 @@ export default function FeaturesPage() {
             </p>
             <div className="features-strike-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16, position: 'relative', justifyContent: 'center' }}>
               {[
-                { text: '❌ $29/user/month extra techs',    delay: '0.5s' },
-                { text: '❌ $29/seat office staff',          delay: '0.8s' },
+                { text: '❌ Per-seat fees for extra techs',    delay: '0.5s' },
+                { text: '❌ Per-seat fees for office staff',          delay: '0.8s' },
                 { text: '❌ Extra license seasonal workers', delay: '1.1s' },
               ].map(({ text, delay }) => (
                 <div
@@ -858,8 +860,20 @@ export default function FeaturesPage() {
         );
       })}
 
+      <nav aria-label="Jump to a feature group" style={{ padding: '0 24px 32px' }}>
+        <ul style={{ listStyle: 'none', margin: '0 auto', padding: 0, maxWidth: 1100, display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
+          {FEATURE_GROUPS.map((group) => (
+            <li key={group.group}>
+              <a href={`#${groupSlug(group.group)}`} style={{ display: 'inline-block', padding: '8px 14px', border: '1px solid var(--color-white-10)', borderRadius: 20, color: 'rgba(255,255,255,0.85)', fontSize: 14, textDecoration: 'none' }}>
+                {group.group}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {FEATURE_GROUPS.map((group) => (
-        <div key={group.group}>
+        <div key={group.group} id={groupSlug(group.group)} style={{ scrollMarginTop: 80 }}>
           <GroupDivider label={group.group} />
           {group.features.map((feature) => {
             const i = globalIndex++;

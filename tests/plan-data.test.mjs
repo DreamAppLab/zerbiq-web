@@ -151,7 +151,7 @@ test('/features has its own H1 and page title, not the home page headline', () =
   const h1 = features.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].trim();
   assert.equal(h1, 'Every feature your field service business needs');
   assert.ok(!features.includes('Built for the field'));
-  assert.ok(features.includes("title: 'Every feature your field service business needs — Zerbiq'"));
+  assert.ok(features.includes("title: 'Field Service Features: Dispatch, Invoicing, CRM | Zerbiq'"));
 });
 
 // ── Texting explainer (/texting) ─────────────────────────────────────────────

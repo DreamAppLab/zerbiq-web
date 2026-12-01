@@ -20,7 +20,6 @@ const PLANS = PLAN_METADATA.map((p) => ({
   href: p.ctaHref,
   cta: p.cta,
   isExternal: p.ctaExternal,
-  popular: p.popular,
   subtitle: p.subtitle,
 }));
 
@@ -445,7 +444,7 @@ export default function ComparePage() {
           <div className="pricing-banner-card" style={{ position: 'relative', overflow: 'hidden', background: '#0A0A14', border: '2px solid #3D5CFF', borderRadius: 16, padding: '36px 40px', boxSizing: 'border-box', textAlign: 'center' }}>
             <div className="banner-shimmer" />
             <h2 className="pricing-banner-heading" style={{ fontWeight: 900, fontSize: 'clamp(22px, 3.5vw, 40px)', letterSpacing: '-0.03em', margin: '0 0 12px', lineHeight: 1.2, position: 'relative' }}>
-              <span style={{ display: 'block', textDecoration: 'underline', textDecorationColor: '#fff' }}>Priced per company.</span>
+              <span style={{ display: 'block', textDecoration: 'underline', textDecorationColor: '#fff' }}>Priced per company.{' '}</span>
               <span style={{ display: 'block' }}>
                 <span style={{ color: '#3D5CFF' }}>Not per person</span>
                 <span style={{ background: 'linear-gradient(to bottom, #ffffff 50%, #3D5CFF 50%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>!</span>
@@ -456,8 +455,8 @@ export default function ComparePage() {
             </p>
             <div className="strike-badges-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16, position: 'relative', justifyContent: 'center' }}>
               {[
-                { text: '❌ $29/user/month extra techs', delay: '0.5s' },
-                { text: '❌ $29/seat office staff',       delay: '0.8s' },
+                { text: '❌ Per-seat fees for extra techs', delay: '0.5s' },
+                { text: '❌ Per-seat fees for office staff',       delay: '0.8s' },
                 { text: '❌ Extra license seasonal workers', delay: '1.1s' },
               ].map(({ text, delay }) => (
                 <div key={text} className="strike-badge" style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', padding: '6px 14px', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)', borderRadius: 6, fontSize: 16, color: 'rgba(255,255,255,0.65)', overflow: 'hidden', boxSizing: 'border-box' }}>
@@ -565,36 +564,15 @@ export default function ComparePage() {
                       padding: '40px 16px 20px',
                       position: 'sticky',
                       top: 64,
-                      background: plan.popular ? 'rgba(61,92,255,0.08)' : 'var(--color-bg)',
+                      background: 'var(--color-bg)',
                       zIndex: 10,
-                      borderTop: plan.popular ? '2px solid rgba(61,92,255,0.4)' : 'none',
+                      borderTop: 'none',
                       borderBottom: '2px solid rgba(255,255,255,0.1)',
-                      borderLeft: plan.popular ? '1px solid rgba(61,92,255,0.4)' : 'none',
-                      borderRight: plan.popular ? '1px solid rgba(61,92,255,0.4)' : 'none',
+                      borderLeft: 'none',
+                      borderRight: 'none',
                       width: '14%',
                     }}
                   >
-                    {plan.popular && (
-                      <div
-                        style={{
-                          position: 'absolute',
-                          top: 10,
-                          left: '50%',
-                          transform: 'translateX(-50%)',
-                          background: 'var(--color-primary)',
-                          color: '#fff',
-                          fontSize: 10,
-                          fontWeight: 700,
-                          letterSpacing: '0.06em',
-                          textTransform: 'uppercase',
-                          padding: '3px 10px',
-                          borderRadius: 20,
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        Most Popular
-                      </div>
-                    )}
                     <div
                       style={{
                         fontWeight: 900,
@@ -676,7 +654,6 @@ export default function ComparePage() {
                           {brandify(row.label)}
                         </th>
                         {row.values.map((val, pi) => {
-                          const isPopular = PLANS[pi].popular;
                           return (
                             <td
                               key={pi}
@@ -684,17 +661,7 @@ export default function ComparePage() {
                                 textAlign: 'center',
                                 padding: '14px 16px',
                                 borderBottom: '1px solid rgba(255,255,255,0.05)',
-                                background: isPopular
-                                  ? isAlt
-                                    ? 'rgba(61,92,255,0.07)'
-                                    : 'rgba(61,92,255,0.04)'
-                                  : 'transparent',
-                                borderLeft: isPopular
-                                  ? '1px solid rgba(61,92,255,0.4)'
-                                  : 'none',
-                                borderRight: isPopular
-                                  ? '1px solid rgba(61,92,255,0.4)'
-                                  : 'none',
+                                background: 'transparent',
                               }}
                             >
                               <CellValue value={val} />
@@ -716,10 +683,10 @@ export default function ComparePage() {
                     style={{
                       textAlign: 'center',
                       padding: '32px 16px',
-                      background: plan.popular ? 'rgba(61,92,255,0.08)' : 'transparent',
-                      borderLeft: plan.popular ? '1px solid rgba(61,92,255,0.4)' : 'none',
-                      borderRight: plan.popular ? '1px solid rgba(61,92,255,0.4)' : 'none',
-                      borderBottom: plan.popular ? '1px solid rgba(61,92,255,0.4)' : 'none',
+                      background: 'transparent',
+                      borderLeft: 'none',
+                      borderRight: 'none',
+                      borderBottom: 'none',
                     }}
                   >
                     {plan.isExternal ? (

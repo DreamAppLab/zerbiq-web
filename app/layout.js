@@ -5,18 +5,20 @@ import Script from 'next/script';
 import './globals.css';
 import HeroBackground from '@/components/HeroBackground';
 import { SITE_URL } from '@/lib/seo.mjs';
+import JsonLd from '@/components/JsonLd';
+import { organizationJsonLd } from '@/lib/schema.mjs';
 
 const CRISP_WEBSITE_ID = 'a728346f-c12b-436e-a52b-5d163679c612';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Zerbiq — Built for the field. Loved by the office.',
+  title: 'Field Service Software for Owner-Operators & Crews | Zerbiq',
   description:
-    'Zerbiq is the field service operations platform for owner-operators. Schedule jobs, dispatch crews, invoice customers, and manage your whole operation from one screen.',
+    'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Core and up. 14-day free trial.',
   openGraph: {
-    title: 'Zerbiq — Built for the field. Loved by the office.',
+    title: 'Field Service Software for Owner-Operators & Crews | Zerbiq',
     description:
-      'Zerbiq is the field service operations platform for owner-operators. Schedule jobs, dispatch crews, invoice customers, and manage your whole operation from one screen.',
+      'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Core and up. 14-day free trial.',
     images: [{ url: '/og-image.png' }],
   },
   icons: {
@@ -35,6 +37,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         {/* Fixed full-viewport route animation — sits behind all page content */}
+        <JsonLd data={organizationJsonLd()} />
         <HeroBackground />
         {children}
         {/* Crisp live chat — visitor tracking + chat widget, zerbiq.com's own Crisp website */}
