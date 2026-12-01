@@ -24,6 +24,7 @@ import {
   STATIC_ROUTES,
 } from '../lib/blog/seo.mjs';
 import { SITE_URL, pageMetadata } from '../lib/seo.mjs';
+import { DEMO_URL } from '../lib/siteConfig.mjs';
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 const LAST_ALLOWED_DATE = '2027-02-18'; // the last post of the scheduled lawn care series; later dates must be added on purpose
@@ -87,7 +88,7 @@ test('every post has the required parts: answer-first paragraph, takeaways, sect
     for (const r of p.related) assert.ok(slugs.has(r) && r !== p.slug, `${p.slug}: related ${r} exists`);
     assert.ok(p.sections.some((s) => s.body.some((b) => typeof b === 'object' && (b.ol || b.ul))), `${p.slug}: has a checklist or steps`);
     assert.ok(p.sections.some((s) => s.body.some((b) => typeof b === 'string' && /\/features|\/pricing/.test(b))), `${p.slug}: links to features or pricing`);
-    assert.ok(p.sections.some((s) => s.body.some((b) => typeof b === 'string' && /calendly\.com\/zerbiq-demos/.test(b))), `${p.slug}: demo call to action`);
+    assert.ok(p.sections.some((s) => s.body.some((b) => typeof b === 'string' && b.includes(DEMO_URL))), `${p.slug}: demo call to action`);
     const h2s = p.sections.map((s) => s.h);
     assert.equal(new Set(h2s).size, h2s.length, `${p.slug}: unique H2s`);
     const n2 = postWordCount(p);
@@ -153,7 +154,7 @@ test('internal links resolve to real routes; external links are only the demo bo
           const path = t.href.split('#')[0].split('?')[0];
           assert.ok(real.has(path), `${p.slug}: link ${t.href} does not match a route`);
         } else {
-          assert.equal(t.href, 'https://calendly.com/zerbiq-demos/30min', `${p.slug}: external link ${t.href}`);
+          assert.equal(t.href, DEMO_URL,`${p.slug}: external link ${t.href}`);
         }
       }
     }
