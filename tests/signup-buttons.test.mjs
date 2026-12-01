@@ -12,7 +12,7 @@ function files(root) {
 }
 
 test('the primary button label is "Sign Up"', () => {
-  assert.equal(PRIMARY_CTA_LABEL, 'Sign Up');
+  assert.equal(PRIMARY_CTA_LABEL, 'Start Free Trial');
 });
 
 test('"Request Early Access" appears nowhere in site source', () => {
@@ -21,16 +21,16 @@ test('"Request Early Access" appears nowhere in site source', () => {
   }
 });
 
-test('home feature-grid cards render no button, only the caption', () => {
+test('home outcome cards render no button', () => {
   const page = read('app/page.js');
-  const start = page.indexOf('className="feature-card"');
+  const start = page.indexOf('className="outcome-card"');
   const end = page.indexOf('FOUNDER STORY STRIP');
   assert.ok(start > 0 && end > start);
   const card = page.slice(start, end);
   assert.ok(!card.includes('btn-primary'), 'feature card has a button');
   assert.ok(!card.includes('PRIMARY_CTA_LABEL'));
   assert.ok(!card.includes('EARLY_ACCESS_HREF'));
-  assert.ok(card.includes('{f.badge}'), 'caption kept');
+  assert.ok(card.includes('{o.title}'), 'outcome title rendered');
 });
 
 test('/features has no per-feature button and exactly one Sign Up button at the bottom', () => {

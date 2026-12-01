@@ -1,62 +1,55 @@
-import { DEMO_URL, PRIMARY_CTA_LABEL, SIGNUP_HREF, TRIAL_NOTE } from '@/lib/siteConfig.mjs';
+import { DEMO_URL, PRIMARY_CTA_LABEL, SIGNUP_HREF, TRIAL_NOTE, FOUNDER_NAME, FOUNDER_EMAIL, FOUNDER_EMAIL_HREF } from '@/lib/siteConfig.mjs';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PricingCards from '@/components/PricingCards';
+import JsonLd from '@/components/JsonLd';
 import ZerbiqBrand, { brandify } from '@/components/ZerbiqBrand';
-import { TEXTING_PRICING_HREF, WHITE_GLOVE_DESCRIPTION, WHITE_GLOVE_PRICES_SENTENCE, WHITE_GLOVE_PRICES_SHORT, groupByBadge, textingPricingLine } from '@/lib/planData';
+import { TEXTING_PRICING_HREF, WHITE_GLOVE_DESCRIPTION, WHITE_GLOVE_PRICES_SENTENCE, WHITE_GLOVE_PRICES_SHORT, textingPricingLine } from '@/lib/planData';
 import { pageMetadata } from '@/lib/seo.mjs';
-import { ALL_FEATURES } from '@/lib/homeFeatures';
+import { faqPageJsonLd } from '@/lib/schema.mjs';
+import { HOME_FAQ } from '@/lib/homeFaq.mjs';
 
 export const metadata = pageMetadata({
-  title: 'Zerbiq — Built for the field. Loved by the office.',
+  title: 'Field Service Software for Owner-Operators & Crews | Zerbiq',
   description:
-    'Zerbiq is the field service operations platform for owner-operators. Schedule jobs, dispatch crews, invoice customers, and manage your whole operation from one screen.',
+    'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Core and up. 14-day free trial.',
   path: '/',
 });
 
-const PLAN_GROUPS = groupByBadge(ALL_FEATURES);
+const eyebrowStyle = { color: 'var(--color-primary)', fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 16, textAlign: 'center' };
+const h2Style = { fontWeight: 900, fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '-0.03em', textAlign: 'center', maxWidth: 720, margin: '0 auto 16px', lineHeight: 1.1 };
+const leadStyle = { color: 'var(--color-white-60)', fontSize: 17, lineHeight: 1.7, textAlign: 'center', maxWidth: 640, margin: '0 auto 48px' };
 
-const MARQUEE_ROW_1 = [
-  'Lawn Care', 'Pressure Washing', 'Pool Service', 'HVAC', 'Landscaping', 'Pest Control',
-  'Plumbing', 'Electrical', 'Painting', 'Janitorial', 'Snow Removal', 'Irrigation',
-  'Tree Service', 'Window Cleaning', 'Gutter Cleaning', 'Carpet Cleaning', 'Handyman',
-  'Roofing', 'Siding', 'Fencing',
+// Four outcomes, each tied to things the product does today. Copy makes no claims about customer counts or ratings.
+const OUTCOMES = [
+  {
+    title: 'Know where every crew is supposed to be.',
+    body: 'Schedule jobs and recurring visits, build routes, and dispatch your techs from one screen. Your crew sees the day on their phone, and you see what changed.',
+    points: ['Scheduling and recurring jobs', 'Route management', 'Dispatch to your crew\'s phones'],
+  },
+  {
+    title: 'Send the invoice. Get paid.',
+    body: 'Turn completed visits into invoices and take payments through your own Stripe, Square or Authorize.net account. No transaction fees from us, and we never hold your money.',
+    points: ['Estimates, quotes and invoices', 'Online payments to your own processor', 'QuickBooks Online sync on every plan'],
+  },
+  {
+    title: 'Keep every customer in one place.',
+    body: 'Service history, visit photos, notes and contact details sit with the customer record. Customers get a portal to see upcoming jobs and past work.',
+    points: ['Customer records and history', 'Customer portal on every plan', 'Spreadsheet import to get started'],
+  },
+  {
+    title: 'See how the business is doing.',
+    body: 'A dashboard you can arrange yourself, plus reports that grow with your plan, from daily activity up to job costing on Command.',
+    points: ['Customizable dashboard', 'Reports by plan', 'Built-in AI assistant for questions about your account'],
+  },
 ];
 
-const MARQUEE_ROW_2 = [
-  'Property Management', 'General Contractors', 'Restoration', 'Concrete', 'Flooring',
-  'Tile & Grout', 'Chimney Sweep', 'Solar Installation', 'Security Systems', 'Appliance Repair',
-  'Garage Door', 'Locksmith', 'Moving Services', 'Junk Removal', 'Septic Service',
-  'Waterproofing', 'Masonry', 'Drywall', 'Insulation', 'Painting',
+const PAIN_POINTS = [
+  'The whiteboard that is wrong by 9am',
+  'The spreadsheet only one person understands',
+  'The group text that buries the one job that mattered',
+  'The invoice you forgot to send',
 ];
-
-function MarqueeRow({ items, direction = 'left' }) {
-  const doubled = [...items, ...items];
-  return (
-    <div className="marquee-wrapper" style={{ width: '100%', marginBottom: 12 }}>
-      <div className={direction === 'left' ? 'marquee-track-left' : 'marquee-track-right'}>
-        {doubled.map((item, i) => (
-          <span
-            key={i}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 12,
-              whiteSpace: 'nowrap',
-              fontSize: 14,
-              fontWeight: 500,
-              color: 'var(--color-white-60)',
-              padding: '0 12px',
-            }}
-          >
-            {item}
-            <span style={{ color: 'var(--color-primary)', userSelect: 'none' }}>·</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -88,21 +81,20 @@ export default function HomePage() {
               textTransform: 'uppercase',
             }}
           >
-            Field Service Operations Platform
+            Scheduling · Dispatching · Invoicing · Customer management
           </div>
 
           <h1
             style={{
               fontWeight: 900,
-              fontSize: 'clamp(48px, 7vw, 72px)',
+              fontSize: 'clamp(36px, 6vw, 60px)',
               letterSpacing: '-0.04em',
-              lineHeight: 1.05,
+              lineHeight: 1.08,
               margin: '0 0 24px',
               color: '#fff',
             }}
           >
-            Built for the field.<br />
-            Loved by the office.
+            Field Service Software for Owner-Operators and Growing Crews
           </h1>
 
           <p
@@ -110,13 +102,15 @@ export default function HomePage() {
               color: 'var(--color-white-60)',
               fontSize: 18,
               lineHeight: 1.7,
-              maxWidth: 560,
-              margin: '0 auto 36px',
+              maxWidth: 600,
+              margin: '0 auto 20px',
             }}
           >
-            <ZerbiqBrand /> replaces the whiteboard, the spreadsheet, and the group text. Your team knows
-            where to be. Your customers know when to expect them. You know what&apos;s happening —
-            from anywhere.
+            Schedule jobs, dispatch your techs, send invoices and manage customers in one place. One flat price for
+            your whole company, with unlimited users on Core and up.
+          </p>
+          <p style={{ color: '#fff', fontSize: 15, fontWeight: 600, lineHeight: 1.6, maxWidth: 600, margin: '0 auto 36px' }}>
+            Solo from $39/mo for owner-operators. Core from $129/mo with unlimited users. No per-seat fees. No transaction fees.
           </p>
 
           {/* CTAs */}
@@ -165,7 +159,7 @@ export default function HomePage() {
           </div>
 
           <p style={{ color: 'var(--color-white-60)', fontSize: 13, margin: '0 0 56px' }}>
-            Flat pricing · Unlimited users on Core and above · Cancel anytime
+            14-day free trial · No credit card required · Cancel anytime
           </p>
 
           {/* App screenshot */}
@@ -191,26 +185,29 @@ export default function HomePage() {
           >
             Your customizable dashboard — see exactly what matters to your business at a glance.
           </p>
+          <p style={{ color: '#fff', fontSize: 18, fontWeight: 800, letterSpacing: '-0.02em', marginTop: 28 }}>
+            Built for the field. Loved by the office.
+          </p>
         </div>
       </section>
 
-      {/* INDUSTRY MARQUEE */}
-      <section style={{ padding: '60px 0 48px', overflow: 'hidden' }}>
-        <p
-          style={{
-            textAlign: 'center',
-            color: 'var(--color-white-60)',
-            fontSize: 13,
-            fontWeight: 500,
-            letterSpacing: '0.02em',
-            marginBottom: 28,
-            padding: '0 24px',
-          }}
-        >
-          Built for field service businesses across every trade
-        </p>
-        <MarqueeRow items={MARQUEE_ROW_1} direction="left" />
-        <MarqueeRow items={MARQUEE_ROW_2} direction="right" />
+      {/* TRADES + PAIN STRIP */}
+      <section style={{ padding: '56px 24px 64px' }}>
+        <div style={{ maxWidth: 1000, margin: '0 auto' }}>
+          <p style={{ textAlign: 'center', color: 'var(--color-white-60)', fontSize: 14, margin: '0 0 36px' }}>
+            For lawn care, pool service, cleaning, pressure washing, HVAC and other route-based service companies.
+          </p>
+          <h2 style={{ ...h2Style, fontSize: 'clamp(24px, 3.4vw, 36px)', marginBottom: 28 }}>
+            Still running the business on tools that were never built for it?
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 14 }}>
+            {PAIN_POINTS.map((t) => (
+              <div key={t} style={{ background: 'var(--color-raised)', border: '1px solid var(--color-white-10)', borderRadius: 12, padding: '18px 16px', color: 'rgba(255,255,255,0.85)', fontSize: 15, lineHeight: 1.5 }}>
+                {t}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* PER-COMPANY PRICING CALLOUT */}
@@ -253,7 +250,7 @@ export default function HomePage() {
           <div className="pricing-banner-card" style={{ position: 'relative', overflow: 'hidden', background: '#0A0A14', border: '2px solid #3D5CFF', borderRadius: 16, padding: '40px 48px', boxSizing: 'border-box', textAlign: 'center' }}>
             <div className="banner-shimmer-home" />
             <h2 className="pricing-banner-heading" style={{ fontWeight: 900, fontSize: 'clamp(26px, 4vw, 44px)', letterSpacing: '-0.03em', margin: '0 0 12px', lineHeight: 1.2, position: 'relative' }}>
-              <span style={{ display: 'block', textDecoration: 'underline', textDecorationColor: '#fff' }}>Priced per company.</span>
+              <span style={{ display: 'block', textDecoration: 'underline', textDecorationColor: '#fff' }}>Priced per company.{' '}</span>
               <span style={{ display: 'block' }}>
                 <span style={{ color: '#3D5CFF' }}>Not per person</span>
                 <span style={{ background: 'linear-gradient(to bottom, #ffffff 50%, #3D5CFF 50%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>!</span>
@@ -264,8 +261,8 @@ export default function HomePage() {
             </p>
             <div className="strike-badges-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16, position: 'relative', justifyContent: 'center' }}>
               {[
-                { text: '❌ $29/user/month extra techs', delay: '0.5s' },
-                { text: '❌ $29/seat office staff',       delay: '0.8s' },
+                { text: '❌ Per-seat fees for extra techs', delay: '0.5s' },
+                { text: '❌ Per-seat fees for office staff',       delay: '0.8s' },
                 { text: '❌ Extra license seasonal workers', delay: '1.1s' },
               ].map(({ text, delay }) => (
                 <div key={text} className="strike-badge" style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', padding: '6px 14px', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)', borderRadius: 6, fontSize: 16, color: 'rgba(255,255,255,0.65)', overflow: 'hidden', boxSizing: 'border-box' }}>
@@ -284,174 +281,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURES */}
+      {/* OUTCOMES */}
       <section id="features" style={{ padding: '80px 24px', background: 'var(--color-surface)' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <p
-            style={{
-              color: 'var(--color-primary)',
-              fontSize: 12,
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              marginBottom: 16,
-              textAlign: 'center',
-            }}
-          >
-            Features
+          <p style={eyebrowStyle}>What you get</p>
+          <h2 style={h2Style}>One place to run the day.</h2>
+          <p style={leadStyle}>
+            The full list is on the <a href="/features" style={{ color: '#fff', fontWeight: 600 }}>features page</a>. Here is what matters most.
           </p>
-          <h2
-            style={{
-              fontWeight: 900,
-              fontSize: 'clamp(28px, 4vw, 44px)',
-              letterSpacing: '-0.03em',
-              textAlign: 'center',
-              maxWidth: 640,
-              margin: '0 auto 56px',
-              lineHeight: 1.1,
-            }}
-          >
-            Everything your operation needs. Nothing it doesn&apos;t.
-          </h2>
-
-          {PLAN_GROUPS.map((group) => (
-            <div key={group.key} style={{ marginBottom: 56 }}>
-              {/* Plan group header */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 16,
-                  marginBottom: 28,
-                }}
-              >
-                <div style={{ flex: 1, height: 1, background: 'var(--color-white-10)' }} />
-                <span
-                  style={{
-                    color: 'var(--color-primary)',
-                    fontSize: 11,
-                    fontWeight: 700,
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {group.label}
-                </span>
-                <div style={{ flex: 1, height: 1, background: 'var(--color-white-10)' }} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))', gap: 20 }}>
+            {OUTCOMES.map((o) => (
+              <div key={o.title} className="outcome-card" style={{ background: 'var(--color-raised)', border: '1px solid var(--color-white-10)', borderRadius: 14, padding: '28px 24px' }}>
+                <h3 style={{ fontWeight: 800, fontSize: 22, letterSpacing: '-0.02em', lineHeight: 1.25, margin: '0 0 12px' }}>{o.title}</h3>
+                <p style={{ color: 'var(--color-white-60)', fontSize: 15, lineHeight: 1.7, margin: '0 0 16px' }}>{brandify(o.body)}</p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
+                  {o.points.map((pt) => (
+                    <li key={pt} style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14 }}>
+                      <span aria-hidden="true" style={{ color: 'var(--color-primary)', marginRight: 8 }}>✓</span>{brandify(pt)}
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                  gap: 20,
-                }}
-              >
-                {group.features.map((f) => (
-                  <div
-                    key={f.title}
-                    className="feature-card"
-                    style={{
-                      background: 'var(--color-raised)',
-                      border: '1px solid var(--color-white-10)',
-                      borderRadius: 8,
-                      padding: 28,
-                      display: 'flex',
-                      flexDirection: 'column',
-                    }}
-                  >
-                    <div style={{ fontSize: 28, marginBottom: 14 }}>{f.icon}</div>
-                    <h3 style={{ fontWeight: 700, fontSize: 17, margin: '0 0 10px' }}>
-                      {brandify(f.title)}
-                      {f.pill && (
-                        <span
-                          style={{
-                            marginLeft: 10,
-                            verticalAlign: 'middle',
-                            display: 'inline-block',
-                            background: 'rgba(61,92,255,0.18)',
-                            border: '1px solid rgba(61,92,255,0.5)',
-                            borderRadius: 999,
-                            padding: '2px 10px',
-                            fontSize: 11,
-                            fontWeight: 700,
-                            letterSpacing: '0.04em',
-                            textTransform: 'uppercase',
-                          }}
-                        >
-                          {f.pill}
-                        </span>
-                      )}
-                    </h3>
-                    <p style={{ color: 'var(--color-white-60)', fontSize: 14, margin: '0 0 16px', lineHeight: 1.65, flex: 1 }}>
-                      {brandify(f.desc)}
-                    </p>
-                    <div>
-                      {f.link && (
-                        <a
-                          href={f.link.href}
-                          className="link-muted"
-                          style={{ display: 'inline-block', fontSize: 13, fontWeight: 700, marginBottom: 6 }}
-                        >
-                          {f.link.label}
-                        </a>
-                      )}
-                      <div
-                        data-feature-caption
-                        style={{
-                          fontSize: 11,
-                          color: 'rgba(255,255,255,0.4)',
-                        }}
-                      >
-                        {f.badge}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* FOUNDER STORY STRIP */}
       <section style={{ padding: '80px 24px', background: 'rgba(255,255,255,0.025)', borderTop: '1px solid var(--color-white-10)', borderBottom: '1px solid var(--color-white-10)' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
-          <h2
-            style={{
-              fontWeight: 900,
-              fontSize: 'clamp(22px, 3.5vw, 36px)',
-              letterSpacing: '-0.03em',
-              lineHeight: 1.25,
-              margin: '0 0 28px',
-              color: '#fff',
-              textAlign: 'center',
-            }}
-          >
-            <span style={{ display: 'block' }}>Built by people who owned and ran service businesses.</span>
-            <span style={{ display: 'block', color: 'var(--color-primary)' }}>Not just studied it.</span>
+          <h2 style={{ ...h2Style, fontSize: 'clamp(24px, 3.5vw, 36px)', lineHeight: 1.25, marginBottom: 24 }}>
+            Built by a service business operator, with the founder one email away.
           </h2>
-          <p style={{ fontSize: 16, color: 'var(--color-white-60)', lineHeight: 1.8, margin: '0 auto 20px', maxWidth: 620, textAlign: 'center' }}>
-            <ZerbiqBrand /> was built by field service operators who managed teams, ran routes, chased invoices, dealt with no-shows,
-            and more...
+          <p style={{ fontSize: 16, color: 'var(--color-white-60)', lineHeight: 1.8, margin: '0 auto 20px', maxWidth: 620 }}>
+            <ZerbiqBrand /> was founded by field service operators who ran crews, built routes, managed subcontractors,
+            handled no-shows and chased payments. It is in active development, and {FOUNDER_NAME} builds it in public.
           </p>
-          <p style={{ fontSize: 16, color: 'var(--color-white-60)', lineHeight: 1.8, margin: '0 auto 32px', maxWidth: 620, textAlign: 'center' }}>
-            So we built what we always needed. Every feature in <ZerbiqBrand /> exists because a real service business needed it —
-            not because a product manager thought it sounded good.
+          <p style={{ fontSize: 16, color: 'var(--color-white-60)', lineHeight: 1.8, margin: '0 auto 28px', maxWidth: 620 }}>
+            You can see what changed and when on the <a href="/changelog" style={{ color: '#fff', fontWeight: 600 }}>changelog</a>,
+            and reach {FOUNDER_NAME} directly at <a href={FOUNDER_EMAIL_HREF} style={{ color: '#fff', fontWeight: 600 }}>{FOUNDER_EMAIL}</a>.
           </p>
-          <a
-            href="/about"
-            style={{
-              color: 'var(--color-primary)',
-              fontSize: 15,
-              fontWeight: 600,
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-            }}
-          >
+          <a href="/about" style={{ color: 'var(--color-primary)', fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             Read our story →
           </a>
         </div>
@@ -483,7 +353,7 @@ export default function HomePage() {
               lineHeight: 1.1,
             }}
           >
-            Simple pricing. No surprises.
+            One price for your whole company.
           </h2>
           <p
             style={{
@@ -493,7 +363,7 @@ export default function HomePage() {
               marginBottom: 48,
             }}
           >
-            Pick the plan that fits. Scale when you&apos;re ready. Cancel anytime.
+            Plans are sized by completed visits per week, not by headcount. Pick the plan that fits and scale when you&apos;re ready.
           </p>
           <PricingCards />
           <p style={{ color: 'rgba(255,255,255,0.8)', textAlign: 'center', fontSize: 15, lineHeight: 1.65, margin: '28px auto 0', maxWidth: 720 }}>
@@ -568,7 +438,7 @@ export default function HomePage() {
                   lineHeight: 1.3,
                 }}
               >
-                Set it up yourself — in under an hour.
+                Set it up yourself.
               </h3>
               <p
                 style={{
@@ -580,8 +450,7 @@ export default function HomePage() {
                 }}
               >
                 Download our simple spreadsheet templates for customers, routes, and team members.
-                Fill them in, upload, and you&apos;re live. No tech skills required. Most owners
-                are fully set up in under an hour.
+                Fill them in and upload. Designed for quick self-service setup. No tech skills required.
               </p>
               <div>
                 <a
@@ -732,6 +601,35 @@ export default function HomePage() {
               {PRIMARY_CTA_LABEL} →
             </a>
           </p>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" style={{ padding: '80px 24px', background: 'var(--color-surface)' }}>
+        <div style={{ maxWidth: 760, margin: '0 auto' }}>
+          <p style={eyebrowStyle}>Questions</p>
+          <h2 style={{ ...h2Style, marginBottom: 32 }}>Straight answers.</h2>
+          {HOME_FAQ.map((f) => (
+            <details key={f.q} style={{ borderTop: '1px solid var(--color-white-10)', padding: '16px 0' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 16, listStyle: 'none' }}>{brandify(f.q)}</summary>
+              <p style={{ color: 'var(--color-white-60)', fontSize: 15, lineHeight: 1.7, margin: '12px 0 0' }}>{brandify(f.a)}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <JsonLd data={faqPageJsonLd(HOME_FAQ)} />
+
+      {/* FINAL CTA */}
+      <section style={{ padding: '80px 24px', textAlign: 'center' }}>
+        <div style={{ maxWidth: 600, margin: '0 auto' }}>
+          <h2 style={{ ...h2Style, marginBottom: 16 }}>Try it with your own jobs.</h2>
+          <p style={{ color: 'var(--color-white-60)', fontSize: 16, lineHeight: 1.7, margin: '0 0 28px' }}>
+            14 days free. No credit card required. Questions first? Email {FOUNDER_NAME} at{' '}
+            <a href={FOUNDER_EMAIL_HREF} style={{ color: '#fff', fontWeight: 600 }}>{FOUNDER_EMAIL}</a>.
+          </p>
+          <a href={SIGNUP_HREF} className="btn-primary" style={{ display: 'inline-block', borderRadius: 10, padding: '16px 40px', fontWeight: 700, fontSize: 16 }}>
+            {PRIMARY_CTA_LABEL}
+          </a>
         </div>
       </section>
 

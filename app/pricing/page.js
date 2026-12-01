@@ -9,6 +9,9 @@ import Link from 'next/link';
 import { WEEKLY_VISITS_FAQ, ANNUAL_SAVINGS_LABEL, ENTERPRISE_FROM_MONTHLY_PRICE, MOBILE_TEAM_VIEW_NOTE, WHITE_GLOVE_DESCRIPTION, AI_ASSISTANT_NAME, TEXTING_FAQ_ANSWER, TEXTING_FAQ_SHORT, TEXTING_EXPLAINER_HREF, TEXTING_EXPLAINER_LINK_LABEL, WHITE_GLOVE_PRICES_SENTENCE, STORAGE_PACKS_SENTENCE, STORAGE_CAPACITY_SENTENCE, TOP_SELF_SERVE_WEEKLY_VISITS, STORAGE_ASSUMPTION_NOTE, PAYMENTS_STAY_YOURS_TEXT, PAYMENT_PROCESSORS_NOTE, storageIncludedLabel, assistantQuestionsLabel } from '@/lib/planData';
 import { brandify } from '@/components/ZerbiqBrand';
 import { pageMetadata } from '@/lib/seo.mjs';
+import JsonLd from '@/components/JsonLd';
+import { faqPageJsonLd, softwareApplicationJsonLd } from '@/lib/schema.mjs';
+import { PLAN_METADATA } from '@/lib/planData';
 
 const FAQ = [
   {
@@ -26,7 +29,7 @@ const FAQ = [
   },
   {
     q: 'What is the DIY setup option?',
-    a: 'Every plan includes downloadable spreadsheet templates for customers, routes, and team members. Fill in your information and upload — most owners are fully set up in under an hour. No tech skills required.',
+    a: 'Every plan includes downloadable spreadsheet templates for customers, routes, and team members. Fill in your information and upload. Designed for quick self-service setup. No tech skills required.',
   },
   {
     q: 'What is White-Glove Onboarding?',
@@ -56,7 +59,7 @@ const FAQ = [
   },
   {
     q: 'Can I import my existing customers?',
-    a: 'Yes. Every plan includes DIY spreadsheet import — download our template, fill in your customers, routes, and team, and upload. Most owners are fully set up in under an hour. The optional White-Glove Onboarding add-on has our team handle the data migration for you.',
+    a: 'Yes. Every plan includes DIY spreadsheet import — download our template, fill in your customers, routes, and team, and upload. Designed for quick self-service setup. The optional White-Glove Onboarding add-on has our team handle the data migration for you.',
   },
   {
     q: 'What does the customer portal include?',
@@ -85,8 +88,8 @@ const FAQ = [
 ];
 
 export const metadata = pageMetadata({
-  title: 'Pricing — Zerbiq',
-  description: 'Simple, flat pricing for field service operators, from $39 a month. No customer limit and unlimited users on Core and above — no per-seat fees.',
+  title: 'Zerbiq Pricing: Flat Company Pricing, Unlimited Users',
+  description: 'Plans from $39/mo. One flat price per company, unlimited users on Core and up, no per-seat fees, no transaction fees. Start a 14-day free trial.',
   path: '/pricing',
 });
 
@@ -94,6 +97,7 @@ export default function PricingPage() {
   return (
     <>
       <Navbar />
+      <JsonLd data={[softwareApplicationJsonLd(), faqPageJsonLd(FAQ.filter((f) => typeof f.a === 'string').map((f) => ({ q: f.q, a: f.a })))]} />
 
       <section style={{ padding: '80px 24px 40px', textAlign: 'center' }}>
         <div style={{ maxWidth: 700, margin: '0 auto' }}>
@@ -106,10 +110,10 @@ export default function PricingPage() {
               lineHeight: 1.05,
             }}
           >
-            Simple pricing for serious operators
+            One price for your whole company.
           </h1>
           <p style={{ color: 'var(--color-white-60)', fontSize: 17, lineHeight: 1.7, margin: 0 }}>
-            No hidden fees. No confusing tiers. Pick the plan that fits and scale when you&apos;re ready. Texting is the one optional add-on, and its prices are listed below.
+            Plans are sized by completed visits per week, not by headcount. Core and up include unlimited users. No per-seat fees and no transaction fees. Pick the plan that fits and scale when you&apos;re ready. Texting is the one optional add-on, and its prices are listed below.
           </p>
         </div>
       </section>
@@ -117,6 +121,20 @@ export default function PricingPage() {
       <section style={{ padding: '0 24px 80px' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
           <PricingCards />
+          <div id="how-visits-work" style={{ marginTop: 32, background: 'var(--color-raised)', border: '1px solid var(--color-white-10)', borderRadius: 12, padding: '24px 20px' }}>
+            <h2 style={{ fontWeight: 800, fontSize: 20, margin: '0 0 8px' }}>How plan sizes work</h2>
+            <p style={{ color: 'var(--color-white-60)', fontSize: 15, lineHeight: 1.7, margin: '0 0 16px' }}>
+              Each plan includes a number of completed visits per week. Users, customers and routes are not what you pay for.
+              Annual billing is 10 months for 12 ({ANNUAL_SAVINGS_LABEL}).
+            </p>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
+              {PLAN_METADATA.filter((p) => p.annualPrice != null).map((p) => (
+                <li key={p.name} style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14 }}>
+                  <strong>{p.name}</strong>: ${p.monthlyPrice}/mo, or ${p.annualPrice.toLocaleString('en-US')}/yr
+                </li>
+              ))}
+            </ul>
+          </div>
           <TextingAddon />
           <StorageAddon />
           <WhiteGloveAddon />
@@ -169,7 +187,7 @@ export default function PricingPage() {
               className="pricing-page-banner-heading"
               style={{ fontWeight: 900, fontSize: 'clamp(22px, 3.5vw, 40px)', letterSpacing: '-0.03em', margin: '0 0 12px', lineHeight: 1.2, position: 'relative' }}
             >
-              <span style={{ display: 'block', textDecoration: 'underline', textDecorationColor: '#fff' }}>Priced per company.</span>
+              <span style={{ display: 'block', textDecoration: 'underline', textDecorationColor: '#fff' }}>Priced per company.{' '}</span>
               <span style={{ display: 'block' }}>
                 <span style={{ color: '#3D5CFF' }}>Not per person</span>
                 <span style={{ background: 'linear-gradient(to bottom, #ffffff 50%, #3D5CFF 50%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>!</span>
@@ -183,8 +201,8 @@ export default function PricingPage() {
             </p>
             <div className="pricing-page-strike-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16, position: 'relative', justifyContent: 'center' }}>
               {[
-                { text: '❌ $29/user/month extra techs',      delay: '0.5s' },
-                { text: '❌ $29/seat office staff',            delay: '0.8s' },
+                { text: '❌ Per-seat fees for extra techs',      delay: '0.5s' },
+                { text: '❌ Per-seat fees for office staff',            delay: '0.8s' },
                 { text: '❌ Extra license seasonal workers',   delay: '1.1s' },
               ].map(({ text, delay }) => (
                 <div

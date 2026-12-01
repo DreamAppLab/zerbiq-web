@@ -261,7 +261,7 @@ test('built post pages: one H1, canonical, server-rendered JSON-LD that parses, 
     assert.ok(html.includes(`<link rel="canonical" href="${postUrl(p.slug)}"`), `${p.slug}: canonical`);
     assert.ok(html.includes('property="og:title"') && html.includes('name="twitter:card"'), `${p.slug}: og and twitter tags`);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-    assert.deepEqual(blocks.map((b) => b['@type']), ['BlogPosting', 'FAQPage', 'BreadcrumbList'], `${p.slug}: JSON-LD in the HTML`);
+    assert.deepEqual(blocks.filter((b) => b['@id'] !== 'https://zerbiq.com/#organization').map((b) => b['@type']), ['BlogPosting', 'FAQPage', 'BreadcrumbList'], `${p.slug}: JSON-LD in the HTML`);
     for (const f of p.faq) assert.ok(html.includes(`>${f.q}</h3>`), `${p.slug}: FAQ question visible: ${f.q}`);
     assert.ok(html.includes('Key takeaways'), `${p.slug}: key takeaways`);
     const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
@@ -273,7 +273,7 @@ test('built blog index and sitemap: JSON-LD in the HTML and every post listed', 
   const html = readFileSync(built('blog.html'), 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-  assert.deepEqual(blocks.map((b) => b['@type']), ['Blog', 'CollectionPage', 'BreadcrumbList']);
+  assert.deepEqual(blocks.filter((b) => b['@id'] !== 'https://zerbiq.com/#organization').map((b) => b['@type']), ['Blog', 'CollectionPage', 'BreadcrumbList']);
   for (const p of livePosts()) assert.ok(html.includes(`href="/blog/${p.slug}"`), `${p.slug} linked from the index`);
   const sitemap = readFileSync(built('sitemap.xml.body'), 'utf8');
   for (const p of livePosts()) assert.ok(sitemap.includes(`<loc>${postUrl(p.slug)}</loc>`), `${p.slug} in built sitemap`);
