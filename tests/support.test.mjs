@@ -8,9 +8,9 @@ import nextConfig from '../next.config.mjs';
 
 test('support details match the published business details', () => {
   assert.equal(SUPPORT_EMAIL, 'support@zerbiq.com');
-  assert.equal(SUPPORT_PHONE, '(904) 385-0060');
-  assert.equal(SUPPORT_PHONE_HREF, 'tel:+19043850060');
-  assert.deepEqual(SUPPORT_ADDRESS_LINES, ['Dream App Lab LLC', '2800 N 6th Street #5030', 'St. Augustine, FL 32084']);
+  assert.equal(SUPPORT_PHONE, '(904) 479-5436');
+  assert.equal(SUPPORT_PHONE_HREF, 'tel:+19044795436');
+  assert.deepEqual(SUPPORT_ADDRESS_LINES, ['Zerbiq LLC', '2895 State Road 16, STE 140 #103', 'St. Augustine, FL 32092']);
   assert.equal(DELETE_ACCOUNT_HREF, 'https://app.zerbiq.com/delete-account');
 });
 
