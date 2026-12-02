@@ -12,7 +12,7 @@ Lines changed:
 
 Checked and not changed: Terms Section 7.9 and Section 15 (e) only say Zerbiq "may" retain or delete Customer Data after 30 days, "subject to applicable law ... and legal-compliance needs", so they do not promise blanket deletion. DPA Section 11.2 ("unless law requires or permits") and 11.4 are left as is. Subprocessor page has no deletion claim.
 
-Points for you: (1) whether the Terms (7.9) and DPA (11.2/11.4) should name this four-year retention expressly; (2) whether the four-year period should be stated as a legal requirement or a carrier/regulator recommendation. The Privacy Policy PDF was rebuilt (Dec 2, 2026) and matches the site. The Data Processing Addendum PDF was NOT rebuilt (an HTML rebuild loses the attorney's formatting and footnote) and still shows the old clause D text until it is re-exported from the attorney's Word source.
+Points for you: (1) whether the Terms (7.9) and DPA (11.2/11.4) should name this four-year retention expressly; (2) whether the four-year period should be stated as a legal requirement or a carrier/regulator recommendation. The Privacy Policy PDF was rebuilt (Dec 2, 2026) and matches the site. The Data Processing Addendum PDF was also rebuilt (Dec 2, 2026) from the attorney's Nov 25 draft with the published edits and the four-year clause, and matches the site.
 
 ---
 
