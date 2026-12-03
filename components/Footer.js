@@ -82,9 +82,6 @@ export default function Footer() {
             <Link href="/blog" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Blog
             </Link>
-            <Link href="/changelog" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
-              Changelog
-            </Link>
             <a
               href={SIGN_IN_HREF}
               className="link-muted"

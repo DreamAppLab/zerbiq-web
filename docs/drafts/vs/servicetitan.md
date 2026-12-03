@@ -15,7 +15,7 @@ This page compares business models, pricing philosophy and ideal customer fit. I
 
 ## Who each fits best
 
-- **Zerbiq fits** owner-operators and growing crews who want one flat company price, a public changelog and direct access to the founder.
+- **Zerbiq fits** owner-operators and growing crews who want one flat company price, direct access to the founder.
 - **ServiceTitan fits** Larger or multi-department contractors who want a sales-led rollout with a dedicated implementation process.
 
 ## Questions to ask any vendor

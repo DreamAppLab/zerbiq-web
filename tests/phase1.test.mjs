@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { PLAN_METADATA } from '../lib/planData.js';
 import { PRIMARY_CTA_LABEL } from '../lib/siteConfig.mjs';
-import { CHANGELOG } from '../lib/changelog.mjs';
 import { HOME_FAQ } from '../lib/homeFaq.mjs';
 import { organizationJsonLd, softwareApplicationJsonLd, faqPageJsonLd } from '../lib/schema.mjs';
 import { STATIC_ROUTES } from '../lib/blog/seo.mjs';
@@ -46,13 +45,10 @@ test('titles and metas', () => {
   assert.ok(read('app/page.js').includes("title: 'Field Service Software for Owner-Operators & Crews | Zerbiq'"));
 });
 
-test('changelog: real dated entries, in the sitemap, linked in the footer', () => {
-  assert.ok(CHANGELOG.length >= 5);
-  for (const e of CHANGELOG) assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(e.date) && Number.isInteger(e.pr) && e.title, 'entry has date, PR and title');
-  assert.deepEqual(CHANGELOG.map((e) => e.date), [...CHANGELOG.map((e) => e.date)].sort().reverse(), 'newest first');
-  assert.ok(STATIC_ROUTES.includes('/changelog'));
-  assert.ok(read('components/Footer.js').includes('href="/changelog"'));
-  assert.ok(read('app/changelog/page.js').includes("path: '/changelog'"));
+test('changelog: retired — not in the sitemap, not linked, old URL redirects home', () => {
+  assert.ok(!STATIC_ROUTES.includes('/changelog'));
+  assert.ok(!read('components/Footer.js').includes('/changelog'));
+  assert.ok(read('next.config.mjs').includes("source: '/changelog', destination: '/'"));
 });
 
 test('JSON-LD: organization, software offers match plans, FAQ matches the visible list, no ratings', () => {

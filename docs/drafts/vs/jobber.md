@@ -15,7 +15,7 @@ This page compares business models, pricing philosophy and ideal customer fit. I
 
 ## Who each fits best
 
-- **Zerbiq fits** owner-operators and growing crews who want one flat company price, a public changelog and direct access to the founder.
+- **Zerbiq fits** owner-operators and growing crews who want one flat company price, direct access to the founder.
 - **Jobber fits** Owner-operators and small crews who want a familiar, tiered-by-seat model.
 
 ## Questions to ask any vendor
