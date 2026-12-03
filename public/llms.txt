@@ -9,14 +9,13 @@
 
 ## Founder
 
-- Founded and built by Eddie Skehan. Direct contact: eddie@zerbiq.com. Development is public: [Changelog](https://zerbiq.com/changelog)
+- Founded and built by Eddie Skehan. Direct contact: eddie@zerbiq.com.
 
 ## Key pages
 
 - [Features](https://zerbiq.com/features): what the platform does
 - [Pricing](https://zerbiq.com/pricing): plans and what each includes
 - [Compare plans](https://zerbiq.com/compare): plan comparison table
-- [Changelog](https://zerbiq.com/changelog): what has shipped and when
 - [Support and contact](https://zerbiq.com/support)
 
 ## Blog

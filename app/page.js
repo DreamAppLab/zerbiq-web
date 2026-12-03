@@ -313,13 +313,9 @@ export default function HomePage() {
           <h2 style={{ ...h2Style, fontSize: 'clamp(24px, 3.5vw, 36px)', lineHeight: 1.25, marginBottom: 24 }}>
             Built by a service business operator, with the founder one email away.
           </h2>
-          <p style={{ fontSize: 16, color: 'var(--color-white-60)', lineHeight: 1.8, margin: '0 auto 20px', maxWidth: 620 }}>
-            <ZerbiqBrand /> was founded by field service operators who ran crews, built routes, managed subcontractors,
-            handled no-shows and chased payments. It is in active development, and {FOUNDER_NAME} builds it in public.
-          </p>
           <p style={{ fontSize: 16, color: 'var(--color-white-60)', lineHeight: 1.8, margin: '0 auto 28px', maxWidth: 620 }}>
-            You can see what changed and when on the <a href="/changelog" style={{ color: '#fff', fontWeight: 600 }}>changelog</a>,
-            and reach {FOUNDER_NAME} directly at <a href={FOUNDER_EMAIL_HREF} style={{ color: '#fff', fontWeight: 600 }}>{FOUNDER_EMAIL}</a>.
+            <ZerbiqBrand /> was founded by field service operators who ran crews, built routes, managed subcontractors,
+            handled no-shows and chased payments.
           </p>
           <a href="/about" style={{ color: 'var(--color-primary)', fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             Read our story →
