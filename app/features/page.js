@@ -214,7 +214,8 @@ const FEATURE_GROUPS = [
         title: 'Embeddable Lead Capture Form',
         screenshot: '16-lead-capture-form.png',
         desc: [
-          "One line of code on your website. That's all it takes to start capturing leads directly into Zerbiq. The form matches your brand, asks the right questions, and drops new leads right into your pipeline — ready to quote.",
+          "One line of code on your website. That's all it takes to start capturing leads directly into Zerbiq. The form matches your brand and asks the right questions. New leads land in a simple list and the people you choose get an email.",
+          "Field and up add the full Leads inbox and pipeline, so you can work each lead through to a quote.",
         ],
         badge: gateToBadge(FEATURE_GATE.leadCaptureForm),
       },
@@ -762,7 +763,7 @@ export default function FeaturesPage() {
               className="features-banner-subtitle"
               style={{ color: 'rgba(255,255,255,0.7)', fontSize: 16, lineHeight: 1.65, margin: '0 auto 24px', maxWidth: 560, position: 'relative' }}
             >
-              Core and above: one flat price for your whole team, no matter how many people you add. Solo is one user.
+              Crew and above: one flat price for your whole team, no matter how many people you add. Solo is one user.
             </p>
             <div className="features-strike-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16, position: 'relative', justifyContent: 'center' }}>
               {[
@@ -784,7 +785,7 @@ export default function FeaturesPage() {
               className="features-confirm-badge"
               style={{ display: 'inline-block', background: 'rgba(61,92,255,0.15)', border: '1px solid rgba(61,92,255,0.4)', borderRadius: 8, padding: '8px 16px', fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 20, position: 'relative', boxSizing: 'border-box' }}
             >
-              ✓ Core and above: unlimited owners, office staff, techs, and seasonal workers — one price
+              ✓ Crew and above: unlimited owners, office staff, techs, and seasonal workers — one price
             </div>
             <p
               className="features-banner-bottom"

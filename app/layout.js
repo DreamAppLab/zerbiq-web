@@ -14,11 +14,11 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Field Service Software for Owner-Operators & Crews | Zerbiq',
   description:
-    'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Core and up. 14-day free trial.',
+    'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Crew and up. 14-day free trial.',
   openGraph: {
     title: 'Field Service Software for Owner-Operators & Crews | Zerbiq',
     description:
-      'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Core and up. 14-day free trial.',
+      'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Crew and up. 14-day free trial.',
     images: [{ url: '/og-image.png' }],
   },
   icons: {

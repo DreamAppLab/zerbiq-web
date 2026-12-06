@@ -12,7 +12,7 @@ import { HOME_FAQ } from '@/lib/homeFaq.mjs';
 export const metadata = pageMetadata({
   title: 'Field Service Software for Owner-Operators & Crews | Zerbiq',
   description:
-    'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Core and up. 14-day free trial.',
+    'Scheduling, dispatching, invoicing and customer management in one place. One flat price per company, unlimited users on Crew and up. 14-day free trial.',
   path: '/',
 });
 
@@ -107,10 +107,10 @@ export default function HomePage() {
             }}
           >
             Schedule jobs, dispatch your techs, send invoices and manage customers in one place. One flat price for
-            your whole company, with unlimited users on Core and up.
+            your whole company, with unlimited users on Crew and up.
           </p>
           <p style={{ color: '#fff', fontSize: 15, fontWeight: 600, lineHeight: 1.6, maxWidth: 600, margin: '0 auto 36px' }}>
-            Solo from $39/mo for owner-operators. Core from $129/mo with unlimited users. No per-seat fees. No transaction fees.
+            Solo from $39/mo for owner-operators. Crew from $79/mo with unlimited users. No per-seat fees. No transaction fees.
           </p>
 
           {/* CTAs */}
@@ -257,7 +257,7 @@ export default function HomePage() {
               </span>
             </h2>
             <p className="pricing-banner-subtitle" style={{ color: 'rgba(255,255,255,0.7)', fontSize: 16, lineHeight: 1.65, margin: '0 auto 24px', maxWidth: 560, position: 'relative', textAlign: 'center' }}>
-              Core and above: one flat price for your whole team, no matter how many people you add. Solo is one user.
+              Crew and above: one flat price for your whole team, no matter how many people you add. Solo is one user.
             </p>
             <div className="strike-badges-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16, position: 'relative', justifyContent: 'center' }}>
               {[
@@ -272,7 +272,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="confirm-badge" style={{ display: 'inline-block', background: 'rgba(61,92,255,0.15)', border: '1px solid rgba(61,92,255,0.4)', borderRadius: 8, padding: '8px 16px', fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 20, position: 'relative', boxSizing: 'border-box' }}>
-              ✓ Core and above: unlimited owners, office staff, techs, and seasonal workers — one price
+              ✓ Crew and above: unlimited owners, office staff, techs, and seasonal workers — one price
             </div>
             <p className="banner-bottom-text" style={{ color: 'rgba(255,255,255,0.45)', fontSize: 14, margin: 0, lineHeight: 1.7, position: 'relative' }}>
               Add your whole team on day one. No per-seat math. No surprise charges. No licenses to cancel when someone leaves.

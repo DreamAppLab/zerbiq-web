@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo.mjs';
 
 export const metadata = pageMetadata({
   title: 'Compare Plans — Zerbiq',
-  description: 'Every feature, every plan — side by side. Compare Solo, Core, Field, Command, and Enterprise.',
+  description: 'Every feature, every plan — side by side. Compare Solo, Crew, Core, Field, Command, and Enterprise.',
   path: '/compare',
 });
 
@@ -28,7 +28,7 @@ const PLANS = PLAN_METADATA.map((p) => ({
 // hard-code [true/false, …] arrays here. Update FEATURE_GATE in planData.js
 // and every table row, badge, and pricing card reflects the change automatically.
 //
-// Plan column order: [Solo, Core, Field, Command, Enterprise]
+// Plan column order: [Solo, Crew, Core, Field, Command, Enterprise]
 const FEATURE_GROUPS = [
   {
     group: 'Plan Limits',
@@ -174,8 +174,8 @@ const FEATURE_GROUPS = [
 const planPrice = (name) => PLANS.find((p) => p.name === name).price + (name === 'Enterprise' ? '' : '/mo');
 const planVisits = (name) => PLANS.find((p) => p.name === name).subtitle;
 
-// Core features that are not yet in Core are not listed here since Core says
-// "all plans include X" — they're in the table above.
+// Crew and Core have the same features (they differ only in their allowances), so the features
+// that are not on Solo are listed once, on Crew, and Core says "everything in Crew".
 const PLAN_CARDS = [
   {
     name: 'Solo',
@@ -197,13 +197,27 @@ const PLAN_CARDS = [
     ],
   },
   {
-    name: 'Core',
+    name: 'Crew',
     label: '— everything in Solo, plus',
+    color: '#eab308',
+    price: planPrice('Crew'),
+    visits: planVisits('Crew'),
+    features: [
+      'Unlimited users', 'Team messaging',
+      'Route optimization & Rebalance all routes', 'Vehicles, trailers, equipment, tools & mileage',
+      'Daily truck inspections', 'Maintenance calendar',
+      'Lead capture form',
+      assistantQuestionsFeatureLabel('Crew'),
+    ],
+  },
+  {
+    name: 'Core',
+    label: '— everything in Crew, with more room',
     color: '#f97316',
     price: planPrice('Core'),
     visits: planVisits('Core'),
     features: [
-      'Unlimited users', 'Team messaging',
+      'The same features as Crew, with a bigger weekly visits allowance, more storage and more questions',
       assistantQuestionsFeatureLabel('Core'),
     ],
   },
@@ -214,11 +228,9 @@ const PLAN_CARDS = [
     price: planPrice('Field'),
     visits: planVisits('Field'),
     features: [
-      'Route optimization & Rebalance all routes', 'Vehicles, trailers, equipment, tools & mileage',
-      'Daily truck inspections', 'Commissions & per-job team pay',
-      'Leads inbox & pipeline', 'Employee asset checkout',
-      'Subcontractor management', 'Maintenance calendar',
-      'Lead capture form',
+      'Commissions & per-job team pay',
+      'Leads inbox & pipeline, with quote follow-ups', 'Employee asset checkout',
+      'Subcontractor management',
       assistantQuestionsFeatureLabel('Field'),
     ],
   },
@@ -312,7 +324,7 @@ export default function ComparePage() {
         }
         .plan-cards-grid {
           display: grid;
-          grid-template-columns: repeat(5, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 16px;
         }
         .compare-scroll-hint-outer {
@@ -451,7 +463,7 @@ export default function ComparePage() {
               </span>
             </h2>
             <p className="pricing-banner-subtitle" style={{ color: 'rgba(255,255,255,0.7)', fontSize: 16, lineHeight: 1.65, margin: '0 auto 24px', maxWidth: 560, position: 'relative', textAlign: 'center' }}>
-              Core and above: one flat price for your whole team, no matter how many people you add. Solo is one user.
+              Crew and above: one flat price for your whole team, no matter how many people you add. Solo is one user.
             </p>
             <div className="strike-badges-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16, position: 'relative', justifyContent: 'center' }}>
               {[
@@ -466,7 +478,7 @@ export default function ComparePage() {
               ))}
             </div>
             <div className="confirm-badge" style={{ display: 'inline-block', background: 'rgba(61,92,255,0.15)', border: '1px solid rgba(61,92,255,0.4)', borderRadius: 8, padding: '8px 16px', fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 20, position: 'relative', boxSizing: 'border-box' }}>
-              ✓ Core and above: unlimited owners, office staff, techs, and seasonal workers — one price
+              ✓ Crew and above: unlimited owners, office staff, techs, and seasonal workers — one price
             </div>
             <p className="banner-bottom-text" style={{ color: 'rgba(255,255,255,0.45)', fontSize: 14, margin: 0, lineHeight: 1.7, position: 'relative' }}>
               Add your whole team on day one. No per-seat math. No surprise charges. No licenses to cancel when someone leaves.
@@ -531,11 +543,11 @@ export default function ComparePage() {
             style={{
               width: '100%',
               borderCollapse: 'collapse',
-              minWidth: 960,
+              minWidth: 1080,
             }}
           >
             <caption className="sr-only">
-              Plan comparison: every feature and limit for Solo, Core, Field, Command and Enterprise
+              Plan comparison: every feature and limit for Solo, Crew, Core, Field, Command and Enterprise
             </caption>
             {/* Sticky header */}
             <thead>
@@ -550,7 +562,7 @@ export default function ComparePage() {
                     background: 'var(--color-bg)',
                     zIndex: 10,
                     borderBottom: '2px solid rgba(255,255,255,0.1)',
-                    width: '30%',
+                    width: '22%',
                   }}
                 >
                   <span className="sr-only">Feature</span>
@@ -570,7 +582,7 @@ export default function ComparePage() {
                       borderBottom: '2px solid rgba(255,255,255,0.1)',
                       borderLeft: 'none',
                       borderRight: 'none',
-                      width: '14%',
+                      width: '13%',
                     }}
                   >
                     <div
@@ -822,7 +834,7 @@ export default function ComparePage() {
               <p style={{ color: 'rgba(255,255,255,0.72)', fontSize: 15, lineHeight: 1.75, margin: '0 0 16px' }}>
                 Jobber is a well-established platform and a legitimate choice for many field service businesses. Where we differ: Jobber charges per user seat — meaning your monthly cost goes up every time you add a
                 technician. For a team of 5–10 people, that adds up fast. We know because we lived it.{' '}
-                <ZerbiqBrand /> includes unlimited team members on Core and above, with no per-seat fees. Solo is one user.
+                <ZerbiqBrand /> includes unlimited team members on Crew and above, with no per-seat fees. Solo is one user.
               </p>
               <p style={{ color: 'rgba(255,255,255,0.72)', fontSize: 15, lineHeight: 1.75, margin: '0 0 16px' }}>
                 Jobber does offer data export on certain plans, but we cannot independently verify exactly
