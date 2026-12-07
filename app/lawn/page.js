@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Footer from '@/components/Footer';
 import ZIcon from '@/components/ZIcon';
 import ZerbiqBrand, { brandify } from '@/components/ZerbiqBrand';
-import { PLAN_METADATA } from '@/lib/planData.js';
 import { pageMetadata } from '@/lib/seo.mjs';
 import { FOUNDER_NAME, FOUNDER_PHONE, FOUNDER_PHONE_HREF, PRIMARY_CTA_LABEL, SUPPORT_EMAIL } from '@/lib/siteConfig.mjs';
 import LawnSetupCodeForm from './LawnSetupCodeForm';
@@ -17,14 +16,6 @@ export const metadata = pageMetadata({
     'Lawn care software for owner-operators and growing crews. Schedule jobs, build routes, send invoices and track payments in one place. FREE setup, 14-day free trial, no credit card required.',
   path: '/lawn',
 });
-
-const plan = (name) => PLAN_METADATA.find((p) => p.name === name);
-
-/** The two plans the flyer shows. Prices come from lib/planData.js (the site's one source). */
-const LAWN_PLANS = [
-  { id: 'solo', name: 'Solo', blurb: 'One user. Ideal for owner-operators.', price: plan('Solo').monthlyPrice },
-  { id: 'core', name: 'Core', blurb: 'Unlimited users. Built for growing crews.', price: plan('Core').monthlyPrice },
-];
 
 const CHECKLIST = [
   'Schedule jobs',
@@ -61,7 +52,6 @@ function CheckIcon() {
 }
 
 export default function LawnPage() {
-  const soloPrice = plan('Solo').monthlyPrice;
   return (
     <>
       <div className="lawn-page">
@@ -78,7 +68,7 @@ export default function LawnPage() {
                 <PhoneIcon />
                 <span className="lawn-header-phone-text">{FOUNDER_PHONE}</span>
               </a>
-              <LawnSignupLink plan="solo" className="lawn-btn lawn-btn-lime lawn-btn-small">
+              <LawnSignupLink plan={null} className="lawn-btn lawn-btn-lime lawn-btn-small">
                 Start free trial
               </LawnSignupLink>
             </div>
@@ -96,7 +86,7 @@ export default function LawnPage() {
                 Stop chasing paperwork. Schedule jobs, send invoices and track payments in one place.
               </p>
               <div className="lawn-offer">
-                <p className="lawn-offer-title">FREE setup, from ${soloPrice}/mo</p>
+                <p className="lawn-offer-title">FREE setup for lawn care companies</p>
                 <p className="lawn-offer-note">14-day free trial. No credit card needed.</p>
               </div>
               <LawnSetupCodeForm />
@@ -125,23 +115,14 @@ export default function LawnPage() {
               <h2 id="lawn-pricing-title" className="lawn-h2 lawn-h2-small">
                 Pricing
               </h2>
-              <ul className="lawn-plans">
-                {LAWN_PLANS.map((p) => (
-                  <li key={p.id} className="lawn-plan">
-                    <div className="lawn-plan-text">
-                      <h3 className="lawn-plan-name">{p.name}</h3>
-                      <p className="lawn-plan-blurb">{p.blurb}</p>
-                    </div>
-                    <p className="lawn-plan-price">${p.price}/mo</p>
-                    <LawnSignupLink plan={p.id} className="lawn-btn lawn-btn-green lawn-plan-btn">
-                      {PRIMARY_CTA_LABEL}
-                      <span className="lawn-sr-only"> for {p.name}</span>
-                    </LawnSignupLink>
-                  </li>
-                ))}
-              </ul>
+              <p className="lawn-body">
+                Tell us about your company and your needs when you sign up, and Zerbiq recommends the plan that fits.
+              </p>
+              <LawnSignupLink plan={null} className="lawn-btn lawn-btn-green">
+                {PRIMARY_CTA_LABEL}
+              </LawnSignupLink>
               <p className="lawn-more-plans">
-                <Link href="/pricing">Larger plans available.</Link>
+                <Link href="/pricing">See plan details and pricing.</Link>
               </p>
             </div>
           </section>
@@ -168,7 +149,7 @@ export default function LawnPage() {
                     </li>
                   ))}
                 </ol>
-                <LawnSignupLink plan="solo" className="lawn-btn lawn-btn-lime">
+                <LawnSignupLink plan={null} className="lawn-btn lawn-btn-lime">
                   Start free trial
                 </LawnSignupLink>
               </div>

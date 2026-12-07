@@ -58,7 +58,7 @@ export default function LawnSetupCodeForm() {
             className="lawn-code-input"
           />
         </div>
-        <a href={lawnSignupHref(lawnSetupCode(digits), 'solo')} onClick={onStart} className="lawn-btn lawn-btn-lime">
+        <a href={lawnSignupHref(lawnSetupCode(digits), null)} onClick={onStart} className="lawn-btn lawn-btn-lime">
           Start free trial
         </a>
       </div>
