@@ -1,3 +1,9 @@
+# Update, December 7, 2026 (Crew plan added; current plan sizes)
+
+Current plans: Solo $39, Crew $79, Core $129, Field $209, Command $349, Enterprise quoted (from $599 a month). Weekly completed-visits allowance: Solo 125, Crew 250, Core 500, Field 1,000, Command 2,000 (Enterprise: above 2,000, quoted). Core's allowance was raised from 350 to 500 and the Crew plan was added on December 6, 2026 (PR #58). The 150% for 4 weeks in a row plan-move rule is unchanged. The entries below are kept as a record and name the plans and allowances as they were on their dates (for example, "Solo 125, Core 350, Field 1,000, Command 2,000" in the November 19 entry).
+
+---
+
 # Update, December 1, 2026 (SMS consent and opt-out record retention)
 
 Owner decision (Eddie, November 30, 2026): Zerbiq keeps records of text-message consent and opt-outs for four (4) years after a company closes its account, because carriers and regulators strongly advise (or require) it. Before this, the Privacy Policy said account data is deleted within 30 days of cancellation with no exception for these records. Please review the wording.

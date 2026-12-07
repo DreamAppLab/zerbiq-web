@@ -20,10 +20,10 @@ export const metadata = pageMetadata({
 
 const plan = (name) => PLAN_METADATA.find((p) => p.name === name);
 
-/** The two plans the flyer shows. Prices come from lib/planData.js (the site's one source). */
+/** The two plans the page shows (Solo, then Crew, the first plan with unlimited users). Prices come from lib/planData.js (the site's one source). */
 const LAWN_PLANS = [
   { id: 'solo', name: 'Solo', blurb: 'One user. Ideal for owner-operators.', price: plan('Solo').monthlyPrice },
-  { id: 'core', name: 'Core', blurb: 'Unlimited users. Built for growing crews.', price: plan('Core').monthlyPrice },
+  { id: 'crew', name: 'Crew', blurb: 'Unlimited users. Built for small crews.', price: plan('Crew').monthlyPrice },
 ];
 
 const CHECKLIST = [
