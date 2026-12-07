@@ -10,7 +10,7 @@ This page compares business models, pricing philosophy and ideal customer fit. I
 
 ## How each is sold
 
-- **Zerbiq:** priced per company. Plans are sized by completed visits per week, not by headcount. Core and above include unlimited users. No per-seat fees, no transaction fees. 14-day free trial, no credit card required. Self-service setup, with optional white-glove onboarding as a one-time add-on.
+- **Zerbiq:** priced per company. Plans are sized by completed visits per week, not by headcount. Crew and above include unlimited users. No per-seat fees, no transaction fees. 14-day free trial, no credit card required. Self-service setup, with optional white-glove onboarding as a one-time add-on.
 - **ServiceTitan:** ServiceTitan is quote-based and sales-led, with an implementation team that sets up the account.
 
 ## Who each fits best
