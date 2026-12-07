@@ -24,6 +24,7 @@ import {
   STATIC_ROUTES,
 } from '../lib/blog/seo.mjs';
 import { SITE_URL, pageMetadata } from '../lib/seo.mjs';
+import { POSTS_D } from '../lib/blog/posts-d.mjs';
 import { DEMO_URL } from '../lib/siteConfig.mjs';
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -281,7 +282,7 @@ test('built blog index and sitemap: JSON-LD in the HTML and every post listed', 
 });
 
 test('scheduled posts: hidden until their date, then live, everywhere the blog lists posts', () => {
-  const lawn = POSTS.filter((p) => p.publishedAt >= '2026-12-03');
+  const lawn = POSTS_D;
   assert.equal(lawn.length, 12, 'twelve scheduled lawn care posts');
   assert.deepEqual(
     lawn.map((p) => p.publishedAt).sort(),
