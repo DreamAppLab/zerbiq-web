@@ -18,14 +18,14 @@ const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8'
 // ── lawnSignupHref ─────────────────────────────────────────────────────────
 test('lawnSignupHref: no code gives the plan link only', () => {
   assert.equal(lawnSignupHref('', 'solo'), `${SIGNUP_HREF}?plan=solo`);
-  assert.equal(lawnSignupHref(undefined, 'crew'), `${SIGNUP_HREF}?plan=crew`);
+  assert.equal(lawnSignupHref(undefined, 'core'), `${SIGNUP_HREF}?plan=core`);
   assert.equal(lawnSignupHref(null), `${SIGNUP_HREF}?plan=solo`, 'plan defaults to solo');
   assert.equal(lawnSignupHref('   ', 'solo'), `${SIGNUP_HREF}?plan=solo`, 'blank code is left out');
 });
 
 test('lawnSignupHref: a code is added as setup=', () => {
   assert.equal(lawnSignupHref('LAWN-123456', 'solo'), 'https://app.zerbiq.com/signup?plan=solo&setup=LAWN-123456');
-  assert.equal(lawnSignupHref('LAWN-123456', 'crew'), 'https://app.zerbiq.com/signup?plan=crew&setup=LAWN-123456');
+  assert.equal(lawnSignupHref('LAWN-123456', 'core'), 'https://app.zerbiq.com/signup?plan=core&setup=LAWN-123456');
 });
 
 test('lawnSignupHref: the code is URL-encoded', () => {
@@ -101,21 +101,21 @@ test('renders the exact headline as the one h1, with the hero copy', () => {
 test('renders both plan prices from planData and the six checklist items', () => {
   assert.ok(text.includes('One user. Ideal for owner-operators.'));
   assert.ok(text.includes('$39/mo'));
-  assert.ok(text.includes('Unlimited users. Built for small crews.'));
-  assert.ok(text.includes('$79/mo'));
+  assert.ok(text.includes('Unlimited users. Built for growing crews.'));
+  assert.ok(text.includes('$129/mo'));
   const items = [...html.matchAll(/<ul class="lawn-checklist">([\s\S]*?)<\/ul>/g)][0][1];
   const labels = [...items.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
   assert.deepEqual(labels, ['Schedule jobs', 'Build routes', 'Send invoices', 'Track payments', 'Manage your crew', 'Customer history']);
   assert.ok(hrefs.includes('/pricing'), 'Larger plans available links to /pricing');
 });
 
-test('sign-up links: Solo and Crew cards and every Start free trial go to the app sign-up', () => {
+test('sign-up links: Solo and Core cards and every Start free trial go to the app sign-up', () => {
   assert.ok(hrefs.includes('https://app.zerbiq.com/signup?plan=solo'));
-  assert.ok(hrefs.includes('https://app.zerbiq.com/signup?plan=crew'));
+  assert.ok(hrefs.includes('https://app.zerbiq.com/signup?plan=core'));
   const signups = hrefs.filter((h) => h.startsWith(SIGNUP_HREF));
   assert.ok(signups.length >= 4, 'header, code block, two cards');
   assert.ok(signups.every((h) => !h.includes('setup=')), 'no code before the visitor types one');
-  assert.ok(text.includes('Start Free Trial for Solo') && text.includes('Start Free Trial for Crew'), 'card buttons say which plan');
+  assert.ok(text.includes('Start Free Trial for Solo') && text.includes('Start Free Trial for Core'), 'card buttons say which plan');
 });
 
 test('setup code field: labelled, numeric keypad, LAWN- shown, no claim that a code is valid', () => {
