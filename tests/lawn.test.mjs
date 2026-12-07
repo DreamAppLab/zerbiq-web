@@ -94,28 +94,27 @@ test('renders the exact headline as the one h1, with the hero copy', () => {
   assert.equal(h1s[0][1].replace(/<[^>]+>/g, '').trim(), 'Trim the paperwork. Grow the business.');
   assert.ok(text.includes('Built for lawn care companies'));
   assert.ok(text.includes('Stop chasing paperwork. Schedule jobs, send invoices and track payments in one place.'));
-  assert.ok(text.includes('FREE setup, from $39/mo'));
+  assert.ok(text.includes('FREE setup for lawn care companies'));
+  assert.ok(!/\$\d/.test(text), 'no dollar amounts: the plan is recommended in onboarding');
   assert.ok(text.includes('14-day free trial. No credit card needed.'));
 });
 
-test('renders both plan prices from planData and the six checklist items', () => {
-  assert.ok(text.includes('One user. Ideal for owner-operators.'));
-  assert.ok(text.includes('$39/mo'));
-  assert.ok(text.includes('Unlimited users. Built for growing crews.'));
-  assert.ok(text.includes('$129/mo'));
+test('renders the six checklist items and no hard-coded plan cards or prices', () => {
   const items = [...html.matchAll(/<ul class="lawn-checklist">([\s\S]*?)<\/ul>/g)][0][1];
   const labels = [...items.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
   assert.deepEqual(labels, ['Schedule jobs', 'Build routes', 'Send invoices', 'Track payments', 'Manage your crew', 'Customer history']);
-  assert.ok(hrefs.includes('/pricing'), 'Larger plans available links to /pricing');
+  assert.ok(!/\$\d|\/mo\b/.test(text), 'no prices on /lawn');
+  assert.ok(!html.includes('lawn-plans') && !html.includes('lawn-plan-'), 'no plan cards');
+  assert.ok(!/Solo|Core/.test(text), 'no plan names');
+  assert.ok(text.includes('Zerbiq recommends the plan that fits'), 'plan comes from onboarding');
+  assert.ok(hrefs.includes('/pricing'), 'details link to /pricing');
 });
 
-test('sign-up links: Solo and Core cards and every Start free trial go to the app sign-up', () => {
-  assert.ok(hrefs.includes('https://app.zerbiq.com/signup?plan=solo'));
-  assert.ok(hrefs.includes('https://app.zerbiq.com/signup?plan=core'));
-  const signups = hrefs.filter((h) => h.startsWith(SIGNUP_HREF));
-  assert.ok(signups.length >= 4, 'header, code block, two cards');
-  assert.ok(signups.every((h) => !h.includes('setup=')), 'no code before the visitor types one');
-  assert.ok(text.includes('Start Free Trial for Solo') && text.includes('Start Free Trial for Core'), 'card buttons say which plan');
+test('sign-up links: every Start free trial goes to the app sign-up with no plan chosen', () => {
+  const signups = [...html.matchAll(/<a href="([^"]+)" class="lawn-btn[^"]*"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  assert.ok(signups.length >= 3, 'header, pricing section, how to start');
+  assert.ok(signups.every((h) => h === SIGNUP_HREF), 'no plan and no code before the visitor types one');
+  assert.ok(!text.includes('Start Free Trial for'), 'no per-plan buttons');
 });
 
 test('setup code field: labelled, numeric keypad, LAWN- shown, no claim that a code is valid', () => {
