@@ -317,6 +317,27 @@ test('scheduled posts: the cover image route hides a scheduled post and refreshe
   assert.ok(/revalidate = 3600/.test(og) && /dynamicParams = true/.test(og), 'a post that goes live gets its cover without a redeploy');
 });
 
+test('posts state the plan gates correctly: route optimization is Crew and up, unlimited users are Crew and up, leads pipeline is Field and up', () => {
+  for (const p of POSTS) {
+    // Check each sentence on its own so a nearby plan name in another sentence cannot trip or hide a rule.
+    const sentences = allText(p).split(/(?<=[.!?])\s+|\n/);
+    for (const s of sentences) {
+      if (/route (optimi[sz]ation|intelligence)|optimi[sz]e (my )?routes/i.test(s)) {
+        assert.ok(!/\bField (plans? )?(and|or) (above|up)\b|\bField plans?\b/i.test(s), `${p.slug}: route optimization is on Crew and above, not Field only: "${s}"`);
+      }
+      if (/unlimited users/i.test(s)) {
+        assert.ok(!/\bCore (plans? )?(and|or) (above|up)\b/i.test(s), `${p.slug}: unlimited users start on Crew, not Core: "${s}"`);
+      }
+      if (/free trial/i.test(s) && /\bSolo\b/.test(s) && /\bCommand\b/.test(s)) {
+        assert.ok(/\bCrew\b/.test(s), `${p.slug}: a list of plans with the free trial must include Crew: "${s}"`);
+      }
+      if (/pipeline/i.test(s) && /lead capture form|capture form/i.test(s)) {
+        assert.ok(!/straight into the pipeline/i.test(s), `${p.slug}: form leads land in a simple list on Crew and Core; the pipeline is Field and up: "${s}"`);
+      }
+    }
+  }
+});
+
 test('posts name only the payment processors Zerbiq supports today (Stripe, Square, Authorize.net)', () => {
   for (const p of POSTS) {
     assert.ok(!/paypal|venmo/i.test(JSON.stringify(p)), `${p.slug}: names a processor that is not live yet`);

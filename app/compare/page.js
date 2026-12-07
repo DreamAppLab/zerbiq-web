@@ -340,11 +340,15 @@ export default function ComparePage() {
         }
         .hint-arrow-left  { display: inline-block; animation: hint-nudge-left  1.6s ease-in-out infinite; }
         .hint-arrow-right { display: inline-block; animation: hint-nudge-right 1.6s ease-in-out infinite; }
+        /* The table is 1080px wide inside a 1100px column with 24px side padding, so it
+           scrolls sideways below 1080 + 48 = 1128px; show the hint exactly then. */
+        @media (max-width: 1127px) {
+          .compare-scroll-hint-outer { display: flex; }
+        }
         @media (max-width: 1100px) {
           .plan-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 768px) {
-          .compare-scroll-hint-outer { display: flex; }
           .plan-cards-grid { grid-template-columns: 1fr; gap: 12px; }
           /* Banner mobile */
           .pricing-banner-card    { padding: 16px !important; }
@@ -517,7 +521,7 @@ export default function ComparePage() {
                     </li>
                   ))}
                 </ul>
-                {/* Same line on all five plans, pinned to the bottom so the cards line up */}
+                {/* Same line on every plan card, pinned to the bottom so the cards line up */}
                 <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.1)', fontSize: 13, lineHeight: 1.45 }}>
                   <Link href={TEXTING_PRICING_HREF} className="plan-texting-line" style={{ color: '#ffb020', fontWeight: 600, textDecoration: 'none', display: 'flex', gap: 6, alignItems: 'flex-start' }}>
                     <span style={{ fontWeight: 700, flexShrink: 0 }}>+</span>
