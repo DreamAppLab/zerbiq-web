@@ -43,7 +43,7 @@ test('/features has no per-feature button and exactly one Sign Up button at the 
 
 test('Sign Up goes to the app sign-up; plan links use the app plan ids', () => {
   assert.equal(SIGNUP_HREF, 'https://app.zerbiq.com/signup');
-  assert.deepEqual(SELF_SERVE_PLAN_IDS, ['solo', 'core', 'field', 'command']); // app: PLAN_IDS minus enterprise
+  assert.deepEqual(SELF_SERVE_PLAN_IDS, ['solo', 'crew', 'core', 'field', 'command']); // app: PLAN_IDS minus enterprise
   assert.equal(signupHref('Core'), 'https://app.zerbiq.com/signup?plan=core');
   assert.equal(signupHref('Enterprise'), SIGNUP_HREF);
 });
@@ -59,7 +59,7 @@ test('no Sign Up button links to the lead form', () => {
 test('plan cards: self-serve plans sign up with their id, Enterprise contacts us', async () => {
   const { readFileSync: r } = await import('node:fs');
   const src = r(new URL('../lib/planData.js', import.meta.url), 'utf8');
-  for (const [name, id] of [['Solo', 'solo'], ['Core', 'core'], ['Field', 'field'], ['Command', 'command']]) {
+  for (const [name, id] of [['Solo', 'solo'], ['Crew', 'crew'], ['Core', 'core'], ['Field', 'field'], ['Command', 'command']]) {
     assert.ok(src.includes(`ctaHref: signupHref('${name}')`), name);
     assert.equal(signupHref(name), `${SIGNUP_HREF}?plan=${id}`);
   }

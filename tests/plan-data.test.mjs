@@ -18,19 +18,20 @@ const pd = await import(pathToFileURL(join(dir, 'planData.mjs')).href);
 test('texting is an add-on on every plan, never a plain included check', () => {
   for (const key of ['onTheWaySms', 'jobCompletionSms']) {
     assert.equal(pd.FEATURE_GATE[key], 'addon');
-    assert.deepEqual(pd.gateToValues(pd.FEATURE_GATE[key]), ['Add-on', 'Add-on', 'Add-on', 'Add-on', 'Add-on']);
+    assert.deepEqual(pd.gateToValues(pd.FEATURE_GATE[key]), ['Add-on', 'Add-on', 'Add-on', 'Add-on', 'Add-on', 'Add-on']);
   }
 });
 
 test('plan gates still return booleans in plan order', () => {
-  assert.deepEqual(pd.gateToValues('all'), [true, true, true, true, true]);
-  assert.deepEqual(pd.gateToValues('core'), [false, true, true, true, true]);
-  assert.deepEqual(pd.gateToValues('ent'), [false, false, false, false, true]);
+  // Plan order: Solo, Crew, Core, Field, Command, Enterprise
+  assert.deepEqual(pd.gateToValues('all'), [true, true, true, true, true, true]);
+  assert.deepEqual(pd.gateToValues('crew'), [false, true, true, true, true, true]);
+  assert.deepEqual(pd.gateToValues('ent'), [false, false, false, false, false, true]);
 });
 
 test('QuickBooks sync is on every plan (matches the app plans matrix)', () => {
   assert.equal(pd.FEATURE_GATE.quickbooksSync, 'all');
-  assert.deepEqual(pd.gateToValues(pd.FEATURE_GATE.quickbooksSync), [true, true, true, true, true]);
+  assert.deepEqual(pd.gateToValues(pd.FEATURE_GATE.quickbooksSync), [true, true, true, true, true, true]);
 });
 
 test('QuickBooks is listed under Solo, and not as a Command-only extra, on the pricing cards and compare page', () => {
@@ -128,16 +129,16 @@ test('every home card is in exactly one group (none dropped, none doubled)', () 
   assert.equal(new Set(titles).size, titles.length, 'card titles are unique');
 });
 
-test('the Core-badge "Unlimited users" card gets a group', () => {
+test('the Crew-badge "Unlimited users" card gets a group', () => {
   const groups = pd.groupByBadge(ALL_FEATURES);
-  const core = groups.find((g) => g.key === 'core');
-  assert.ok(core, 'Core group exists');
-  assert.ok(core.features.some((c) => c.title.startsWith('Unlimited users')));
+  const crew = groups.find((g) => g.key === 'crew');
+  assert.ok(crew, 'Crew group exists');
+  assert.ok(crew.features.some((c) => c.title.startsWith('Unlimited users on Crew and above')));
 });
 
 test('groups follow plan order and an unknown badge still gets its own group', () => {
   const keys = pd.groupByBadge(ALL_FEATURES).map((g) => g.key);
-  const order = ['all', 'addon', 'core', 'field', 'cmd', 'ent'];
+  const order = ['all', 'addon', 'crew', 'field', 'cmd', 'ent'];
   assert.deepEqual(keys, order.filter((k) => keys.includes(k)));
   const odd = [{ title: 'X', badge: 'Brand new badge' }, ...ALL_FEATURES];
   const groups = pd.groupByBadge(odd);
@@ -230,7 +231,7 @@ test('/texting lists show bullet markers, and the external quote link is one lin
   assert.ok(link.includes('target="_blank"') && link.includes('rel="noopener"') && link.includes("whiteSpace: 'nowrap'"));
 });
 
-test('the four self-serve plan buttons carry the 14-day no-card trial line; Enterprise does not', async () => {
+test('the five self-serve plan buttons carry the 14-day no-card trial line; Enterprise does not', async () => {
   const cfg = await import(pathToFileURL(join(dir, 'siteConfig.mjs')).href);
   const plans = pd.PLAN_METADATA;
   assert.match(cfg.TRIAL_NOTE, /14-day free trial/);

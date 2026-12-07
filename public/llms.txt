@@ -4,7 +4,7 @@
 
 ## Plans
 
-- Solo $39/mo (1 user), Core $129/mo, Field $209/mo, Command $349/mo, Enterprise from $599/mo (quoted). Core and above include unlimited users. Annual billing is 10 months for 12.
+- Solo $39/mo (1 user), Crew $79/mo, Core $129/mo, Field $209/mo, Command $349/mo, Enterprise from $599/mo (quoted). Crew and above include unlimited users. Crew and Core have the same features; Crew includes 250 completed visits a week and Core 500. Annual billing is 10 months for 12.
 - No per-seat fees, no transaction fees, no customer limit. 14-day free trial, no credit card required.
 
 ## Founder

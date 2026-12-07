@@ -31,7 +31,7 @@ function sourceFiles(root) {
 const SITE = ['app', 'components', 'lib'].flatMap(sourceFiles);
 
 // The text of one plan's feature list inside PLAN_INCLUDED (PricingCards) or PLAN_CARDS (compare).
-const PLAN_ORDER = ['Solo', 'Core', 'Field', 'Command', 'Enterprise'];
+const PLAN_ORDER = ['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'];
 function planBlock(body, name) {
   let from = body.indexOf(`\n  ${name}: [`);
   if (from < 0) from = body.indexOf('features: [', body.indexOf(`name: '${name}',`));
@@ -63,33 +63,38 @@ const RULE = 'If your company completes more than 150% of your plan’s weekly v
 const DOWN = 'If your company stays below the previous plan’s weekly visits for 12 weeks in a row, we move your plan back down.';
 
 test('plan facts: prices, weekly visits and annual = 10 months (plans.cjs launch pricing)', () => {
-  // plans.cjs PLANS[*]: monthlyFee 39 / 129 / 209 / 349, annualFee 390 / 1290 / 2090 / 3490,
-  // weeklyVisits 125 / 350 / 1000 / 2000; Enterprise from $599 a month, quoted.
+  // plans.cjs PLANS[*]: monthlyFee 39 / 79 / 129 / 209 / 349, annualFee 390 / 790 / 1290 / 2090 / 3490,
+  // weeklyVisits 125 / 250 / 500 / 1000 / 2000 (Crew added and Core 350 -> 500 on Dec 6 2026); Enterprise from $599 a month, quoted.
   const byName = Object.fromEntries(pd.PLAN_METADATA.map((p) => [p.name, p]));
+  assert.deepEqual(pd.PLAN_METADATA.map((p) => p.name), ['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'], 'Crew sits between Solo and Core');
   assert.deepEqual(
-    ['Solo', 'Core', 'Field', 'Command'].map((n) => [byName[n].monthlyPrice, byName[n].annualPrice, byName[n].weeklyVisits]),
-    [[39, 390, 125], [129, 1290, 350], [209, 2090, 1000], [349, 3490, 2000]],
+    ['Solo', 'Crew', 'Core', 'Field', 'Command'].map((n) => [byName[n].monthlyPrice, byName[n].annualPrice, byName[n].weeklyVisits]),
+    [[39, 390, 125], [79, 790, 250], [129, 1290, 500], [209, 2090, 1000], [349, 3490, 2000]],
   );
-  for (const n of ['Solo', 'Core', 'Field', 'Command']) assert.equal(byName[n].annualPrice, byName[n].monthlyPrice * 10, `${n} annual is 10 x monthly`);
+  for (const n of ['Solo', 'Crew', 'Core', 'Field', 'Command']) assert.equal(byName[n].annualPrice, byName[n].monthlyPrice * 10, `${n} annual is 10 x monthly`);
+  assert.equal(pd.formatAnnualMonthlyEquivalent(79, 790), '66', 'Crew annual shows about $66 a month');
   assert.equal(pd.ANNUAL_SAVINGS_LABEL, '2 months free');
   assert.equal(byName.Enterprise.monthlyPrice, null);
   assert.equal(byName.Enterprise.weeklyVisits, null);
   assert.equal(pd.ENTERPRISE_FROM_MONTHLY_PRICE, 599);
   assert.equal(pd.enterprisePriceLabel(), 'From $599/mo · quoted');
   assert.equal(byName.Solo.users, 1);
-  assert.deepEqual(['Solo', 'Core', 'Field', 'Command'].map((n) => pd.formatPlanPrice(byName[n].monthlyPrice)), ['39', '129', '209', '349']);
+  assert.deepEqual(['Solo', 'Crew', 'Core', 'Field', 'Command'].map((n) => pd.formatPlanPrice(byName[n].monthlyPrice)), ['39', '79', '129', '209', '349']);
+  // Crew has unlimited users (no users cap on the plan), like Core
+  assert.equal(byName.Crew.users, undefined);
 });
 
 test('weekly completed-visits allowance replaces every customer limit', () => {
-  assert.deepEqual(pd.WEEKLY_VISITS, { Solo: 125, Core: 350, Field: 1000, Command: 2000, Enterprise: null });
-  assert.deepEqual(['Solo', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.weeklyVisitsLabel), [
+  assert.deepEqual(pd.WEEKLY_VISITS, { Solo: 125, Crew: 250, Core: 500, Field: 1000, Command: 2000, Enterprise: null });
+  assert.deepEqual(['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.weeklyVisitsLabel), [
     '125 completed visits a week',
-    '350 completed visits a week',
+    '250 completed visits a week',
+    '500 completed visits a week',
     '1,000 completed visits a week',
     '2,000 completed visits a week',
     'More than 2,000 completed visits a week (quoted)',
   ]);
-  assert.deepEqual(pd.PLAN_METADATA.map((p) => p.subtitle), ['Solo', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.weeklyVisitsLabel));
+  assert.deepEqual(pd.PLAN_METADATA.map((p) => p.subtitle), ['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.weeklyVisitsLabel));
   // plans.cjs WEEKLY_VISITS_EXPLAINER, word for word
   assert.equal(pd.WEEKLY_VISITS_EXPLAINER, 'Every completed visit counts; skipped and canceled visits don’t. ' + RULE);
   const o = pd.WEEKLY_VISITS_OVERAGE_ANSWER;
@@ -148,9 +153,9 @@ test('Enterprise is priced "From $599/mo · quoted" on the cards and the compare
 
 test('ZerbIQ and QuickBooks sync are on every plan', () => {
   assert.equal(pd.FEATURE_GATE.aiChatbot, 'all');
-  assert.deepEqual(pd.gateToValues(pd.FEATURE_GATE.aiChatbot), [true, true, true, true, true]);
+  assert.deepEqual(pd.gateToValues(pd.FEATURE_GATE.aiChatbot), [true, true, true, true, true, true]);
   assert.equal(pd.FEATURE_GATE.quickbooksSync, 'all');
-  assert.deepEqual(pd.gateToValues(pd.FEATURE_GATE.quickbooksSync), [true, true, true, true, true]);
+  assert.deepEqual(pd.gateToValues(pd.FEATURE_GATE.quickbooksSync), [true, true, true, true, true, true]);
   for (const f of ['lib/homeFeatures.js', 'app/features/page.js', 'app/compare/page.js', 'app/pricing/page.js']) {
     assert.ok(!/coming soon/i.test(read(f).split('\n').filter((l) => /quickbooks/i.test(l)).join('\n')), `${f} does not call QuickBooks coming soon`);
   }
@@ -280,11 +285,12 @@ test('/blog is indexable: the static posts always exist, so it is never noindex'
 // repo (the source of truth). If plans.cjs changes, change lib/planData.js and these.
 
 test('ZerbIQ questions per month match plans.cjs ASSISTANT_QUESTIONS', () => {
-  // plans.cjs ASSISTANT_QUESTIONS: solo 150, core 300, field 750, command 1500; Enterprise questions are quoted
-  assert.deepEqual(pd.ASSISTANT_QUESTIONS_PER_MONTH, { Solo: 150, Core: 300, Field: 750, Command: 1500, Enterprise: null });
-  assert.deepEqual(['Solo', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.assistantQuestionsLabel), ['150', '300', '750', '1,500', 'Quoted']);
-  assert.deepEqual(['Solo', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.assistantQuestionsFeatureLabel), [
+  // plans.cjs ASSISTANT_QUESTIONS: solo 150, crew 200 (proposed in the app, Eddie to confirm), core 300, field 750, command 1500; Enterprise questions are quoted
+  assert.deepEqual(pd.ASSISTANT_QUESTIONS_PER_MONTH, { Solo: 150, Crew: 200, Core: 300, Field: 750, Command: 1500, Enterprise: null });
+  assert.deepEqual(['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.assistantQuestionsLabel), ['150', '200', '300', '750', '1,500', 'Quoted']);
+  assert.deepEqual(['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.assistantQuestionsFeatureLabel), [
     'Zerbiq AI assistant, up to 150 questions a month',
+    'Zerbiq AI assistant, up to 200 questions a month',
     'Zerbiq AI assistant, up to 300 questions a month',
     'Zerbiq AI assistant, up to 750 questions a month',
     'Zerbiq AI assistant, up to 1,500 questions a month',
@@ -296,7 +302,7 @@ test('the ZerbIQ line is the LAST feature item on every plan card, and nowhere e
   for (const [file, listStart] of [['components/PricingCards.js', 'const PLAN_INCLUDED = {'], ['app/compare/page.js', 'const PLAN_CARDS = [']]) {
     const src = read(file);
     const body = src.slice(src.indexOf(listStart));
-    const plans = ['Solo', 'Core', 'Field', 'Command', 'Enterprise'];
+    const plans = PLAN_ORDER;
     for (const name of plans) {
       const block = planBlock(body, name);
       const items = block.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//'));
@@ -308,11 +314,11 @@ test('the ZerbIQ line is the LAST feature item on every plan card, and nowhere e
 });
 
 test('included storage matches plans.cjs storageIncludedGb', () => {
-  // plans.cjs PLANS[*].storageIncludedGb: solo 10, core 25, field 75, command 250, enterprise Infinity
-  assert.deepEqual(pd.STORAGE_INCLUDED_GB, { Solo: 10, Core: 25, Field: 75, Command: 250, Enterprise: null });
-  assert.deepEqual(['Solo', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.storageIncludedLabel), ['10 GB', '25 GB', '75 GB', '250 GB', 'Unlimited']);
-  assert.deepEqual(['Solo', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.planStorageLabel), [
-    '10 GB photo & video storage', '25 GB photo & video storage', '75 GB photo & video storage', '250 GB photo & video storage', 'Unlimited photo & video storage',
+  // plans.cjs PLANS[*].storageIncludedGb: solo 10, crew 15, core 25, field 75, command 250, enterprise Infinity
+  assert.deepEqual(pd.STORAGE_INCLUDED_GB, { Solo: 10, Crew: 15, Core: 25, Field: 75, Command: 250, Enterprise: null });
+  assert.deepEqual(['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.storageIncludedLabel), ['10 GB', '15 GB', '25 GB', '75 GB', '250 GB', 'Unlimited']);
+  assert.deepEqual(['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.planStorageLabel), [
+    '10 GB photo & video storage', '15 GB photo & video storage', '25 GB photo & video storage', '75 GB photo & video storage', '250 GB photo & video storage', 'Unlimited photo & video storage',
   ]);
 });
 
@@ -323,15 +329,16 @@ test('storage packs and capacity assumptions match plans.cjs', () => {
   assert.deepEqual(pd.STORAGE_AVERAGES, { photoMb: 0.3, videoMb: 4.6, videoSeconds: 30 });
   // plans.cjs storageCapacity(): rounded down to two significant figures
   const expected = {
-    10: [34000, 2200], 25: [85000, 5500], 75: [250000, 16000], 250: [850000, 55000],
+    10: [34000, 2200], 15: [51000, 3300], 25: [85000, 5500], 75: [250000, 16000], 250: [850000, 55000],
     100: [340000, 22000], 500: [1700000, 110000],
   };
   for (const [gb, [photos, videos]] of Object.entries(expected)) {
     assert.deepEqual(pd.storageCapacity(Number(gb)), { photos, videos }, `${gb} GB capacity`);
   }
   assert.equal(pd.storageCapacityLabel(10), 'About 34,000 photos or 2,200 videos');
-  assert.deepEqual(['Solo', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.planCapacityShortLabel), [
+  assert.deepEqual(['Solo', 'Crew', 'Core', 'Field', 'Command', 'Enterprise'].map(pd.planCapacityShortLabel), [
     'About 34,000 photos or 2,200 videos (approximate)',
+    'About 51,000 photos or 3,300 videos (approximate)',
     'About 85,000 photos or 5,500 videos (approximate)',
     'About 250,000 photos or 16,000 videos (approximate)',
     'About 850,000 photos or 55,000 videos (approximate)',
@@ -341,9 +348,9 @@ test('storage packs and capacity assumptions match plans.cjs', () => {
 });
 
 test('white-glove prices include Solo $149 and match plans.cjs whiteGloveFee', () => {
-  // plans.cjs PLANS[*].whiteGloveFee: solo 149, core 299, field 499, command 699 (enterprise: arranged)
-  assert.deepEqual(pd.WHITE_GLOVE_FEE, { Solo: 149, Core: 299, Field: 499, Command: 699 });
-  assert.equal(pd.WHITE_GLOVE_PRICES_SENTENCE, '$149 for Solo, $299 for Core, $499 for Field, $699 for Command');
+  // plans.cjs PLANS[*].whiteGloveFee: solo 149, crew 149 (Solo's), core 299, field 499, command 699 (enterprise: arranged)
+  assert.deepEqual(pd.WHITE_GLOVE_FEE, { Solo: 149, Crew: 149, Core: 299, Field: 499, Command: 699 });
+  assert.equal(pd.WHITE_GLOVE_PRICES_SENTENCE, '$149 for Solo, $149 for Crew, $299 for Core, $499 for Field, $699 for Command');
   for (const [f, text] of siteText.filter(([f]) => f !== 'lib/planData.js')) {
     assert.ok(!/\$299 for Core, \$499/.test(text), `${f}: white-glove prices typed by hand without Solo`);
     assert.ok(!/\$299 Core \/ \$499/.test(text), `${f}: white-glove prices typed by hand without Solo`);
@@ -427,26 +434,58 @@ test('white-glove is an optional add-on below the plan cards, not inside them', 
 });
 
 // ── Plan moves (plans.cjs PLAN_FEATURE_LIST after the feature moves) ─────────────
-const GATE_MIN = { all: 0, core: 1, field: 2, cmd: 3, ent: 4 };
+const GATE_MIN = { all: 0, crew: 1, field: 3, cmd: 4, ent: 5 };
 
-test('feature gates match the app: quotes on all plans; fleet, routes and pay on Field; reviews and advanced reports on Command', () => {
+test('feature gates match the app: quotes on all plans; fleet, routes and the lead form on Crew and up; pay on Field; reviews and advanced reports on Command', () => {
   const g = pd.FEATURE_GATE;
   // On every plan
   assert.equal(g.estimatesQuotes, 'all');
   assert.equal(g.routeManagement, 'all');
   assert.equal(g.dashboard, 'all');
-  // Field and up: route optimization / Rebalance, vehicles / equipment / mileage / truck inspections, commissions / team pay
-  for (const k of ['routeIntelligence', 'vehicleTracking', 'equipmentTracking', 'mileageTracking', 'truckInspection', 'commissions']) assert.equal(g[k], 'field', k);
+  // Crew and up (Crew has Core's features): route optimization / Rebalance, vehicles / equipment / mileage / truck inspections,
+  // maintenance scheduling, the website lead form (plans.cjs 2026-12-06 moves)
+  for (const k of ['routeIntelligence', 'vehicleTracking', 'equipmentTracking', 'mileageTracking', 'truckInspection', 'maintenanceScheduling', 'leadCaptureForm']) assert.equal(g[k], 'crew', k);
+  // Field and up: commissions / team pay
+  assert.equal(g.commissions, 'field');
   // Command: performance reviews, incidents, tech performance reports, advanced reports / job costing, priority support
   for (const k of ['performanceReviews', 'incidentTracking', 'techPerformance', 'advancedReports', 'prioritySupport']) assert.equal(g[k], 'cmd', k);
-  // Leads inbox stays Field and up, team messaging and "unlimited team members" Core and up
+  // Leads inbox (and quote follow-ups) stays Field and up, team messaging and "unlimited team members" Crew and up
   assert.equal(g.leadManagement, 'field');
-  assert.equal(g.teamMessaging, 'core');
-  assert.equal(g.unlimitedUsers, 'core');
+  assert.equal(g.teamMessaging, 'crew');
+  assert.equal(g.unlimitedUsers, 'crew');
   // plans.cjs: team, timecards, attendance are 'solo'; purchaseOrders -> inventory, paymentPlans and lateFees -> invoicing are 'solo'
   for (const k of ['rolesPermissions', 'timecards', 'attendanceTracking', 'timeOff', 'employeeIdPin', 'gpsFieldTracking', 'employeeTermination', 'purchaseOrders', 'partialPayments', 'lateFees']) assert.equal(g[k], 'all', k);
-  // still Field
-  for (const k of ['assetCheckout', 'subcontractors', 'maintenanceScheduling', 'leadCaptureForm']) assert.equal(g[k], 'field', k);
+  // still Field (employee asset checkout is not a line in plans.cjs; it stays where the site had it)
+  for (const k of ['assetCheckout', 'subcontractors']) assert.equal(g[k], 'field', k);
+});
+
+test('Crew and Core: same features, different allowances; the feature moves are on the Crew card and none on Core', () => {
+  // Every feature gate that is not on Solo starts at Crew, so Core has exactly Crew's features.
+  for (const [k, gate] of Object.entries(pd.FEATURE_GATE)) assert.notEqual(gate, 'core', `${k} still uses the retired 'core' gate`);
+  assert.deepEqual(pd.gateToValues('crew'), [false, true, true, true, true, true]);
+  assert.deepEqual(pd.gateToValues('field'), [false, false, false, true, true, true]);
+  assert.equal(pd.gateToBadge('crew'), 'Included with Crew, Core, Field, Command & Enterprise');
+  const cards = read('components/PricingCards.js');
+  const body = cards.slice(cards.indexOf('const PLAN_INCLUDED = {'));
+  const crew = planBlock(body, 'Crew');
+  const core = planBlock(body, 'Core');
+  for (const moved of ['Route optimization & Rebalance all routes', 'Vehicles, trailers, equipment, tools & mileage', 'Daily truck inspections', 'Maintenance scheduling', 'Embeddable lead capture form', 'Unlimited team members']) {
+    assert.ok(crew.includes(moved), `Crew card lists: ${moved}`);
+    assert.ok(!core.includes(moved), `Core card does not repeat: ${moved}`);
+  }
+  assert.ok(core.includes('Everything in Crew'), 'Core card says everything in Crew');
+  assert.ok(!planBlock(body, 'Field').includes('Maintenance scheduling'), 'Field no longer lists a Crew feature');
+  // Crew vs Core answer on /pricing comes from the plan data
+  const pricing = read('app/pricing/page.js');
+  assert.ok(pricing.includes('What is the difference between Crew and Core?'));
+  assert.ok(pricing.includes("weeklyVisitsLabel('Crew')") && pricing.includes("weeklyVisitsLabel('Core')"));
+});
+
+test('no plan page mentions drive-time lookups or Geocodio (the legal documents list subprocessors and are not plan copy)', () => {
+  for (const [f, text] of [...siteText, ...OTHER_TEXT]) {
+    if (f.startsWith('app/legal/')) continue;
+    assert.ok(!/geocodio|drive[- ]time lookup/i.test(text), `${f}: mentions drive-time lookups or Geocodio`);
+  }
 });
 
 test('every plan card lists each feature on the plan its gate says, and on no lower plan', () => {
@@ -512,19 +551,19 @@ test('built pages (when present) show the new prices and no old price or custome
   const strip = (h) => h.replace(/<!--[\s\S]*?-->/g, '').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\$ /g, '$').replace(/\s+/g, ' ');
   const page = (n) => strip(readFileSync(new URL(`../.next/server/app/${n}.html`, import.meta.url), 'utf8'));
   const pricing = page('pricing');
-  for (const t of ['$39', '$129', '$209', '$349', 'From $599/mo', '125 completed visits a week', '350 completed visits a week', '1,000 completed visits a week', '2,000 completed visits a week',
-    '2 months free', 'AI assistant, up to 150 questions a month', 'AI assistant, up to 1,500 questions a month', '75 GB photo & video storage', '250 GB photo & video storage', 'About 250,000 photos or 16,000 videos']) {
+  for (const t of ['$39', '$79', '$129', '$209', '$349', 'From $599/mo', '125 completed visits a week', '250 completed visits a week', '500 completed visits a week', '1,000 completed visits a week', '2,000 completed visits a week',
+    '2 months free', 'Crew', '15 GB photo & video storage', 'What is the difference between Crew and Core?', 'AI assistant, up to 150 questions a month', 'AI assistant, up to 200 questions a month', 'AI assistant, up to 1,500 questions a month', '75 GB photo & video storage', '250 GB photo & video storage', 'About 250,000 photos or 16,000 videos']) {
     assert.ok(pricing.includes(t), `/pricing shows: ${t}`);
   }
   for (const n of ['pricing', 'compare', 'features', 'index']) {
     const text = page(n);
-    for (const bad of ['39.99', '$119', '$169', 'counted customers', 'customer limit?', '2,500+']) assert.ok(!text.includes(bad), `/${n} does not show: ${bad}`);
+    for (const bad of ['39.99', '$119', '$169', '350 completed visits', 'counted customers', 'customer limit?', '2,500+']) assert.ok(!text.includes(bad), `/${n} does not show: ${bad}`);
   }
 });
 
 test('no gated card hardcodes a plan badge: badges come from gateToBadge(FEATURE_GATE.x)', () => {
   for (const f of ['app/features/page.js', 'lib/homeFeatures.js']) {
-    const hits = read(f).split('\n').filter((l) => /badge:\s*BADGE\.(core|field|cmd|ent)\b/.test(l));
+    const hits = read(f).split('\n').filter((l) => /badge:\s*BADGE\.(crew|field|cmd|ent)\b/.test(l));
     assert.deepEqual(hits, [], `${f}: use gateToBadge(FEATURE_GATE.<key>) for plan-gated cards`);
   }
 });
@@ -604,7 +643,7 @@ test('the old 8-week average wording appears nowhere on the site, and the new ru
   assert.equal(pd.PLAN_NEXT_PLAN_NOTE, 'For Command, the next plan is Enterprise, at a price we quote you before the change.');
 });
 
-test('plan cards: one storage note under the capacity line, on the four paid plans only', () => {
+test('plan cards: one storage note under the capacity line, on the five paid plans only', () => {
   assert.equal(
     pd.STORAGE_LOW_NOTE,
     'Running low? Download your photos, organized by job and customer, to your computer or a flash drive, then free up space. Or add more storage anytime, from $5/mo.',
@@ -618,7 +657,7 @@ test('plan cards: one storage note under the capacity line, on the four paid pla
   const guard = "{planCapacityShortLabel(plan.name) && (\n                  <div style={{ color: 'var(--color-white-60)', fontSize: 12, lineHeight: 1.45, marginTop: 8 }}>{STORAGE_LOW_NOTE}";
   assert.ok(cards.includes(guard), 'note sits behind the capacity-line guard');
   assert.ok(cards.indexOf('{STORAGE_LOW_NOTE}') > cards.indexOf('{planCapacityShortLabel(plan.name)}</div>'), 'note comes after the capacity line');
-  for (const plan of ['Solo', 'Core', 'Field', 'Command']) assert.ok(pd.planCapacityShortLabel(plan), `${plan} shows the note`);
+  for (const plan of ['Solo', 'Crew', 'Core', 'Field', 'Command']) assert.ok(pd.planCapacityShortLabel(plan), `${plan} shows the note`);
   assert.equal(pd.planCapacityShortLabel('Enterprise'), '', 'Enterprise (unlimited storage) does not');
   // Every page that shows the plan cards uses the one component.
   for (const page of ['app/page.js', 'app/pricing/page.js']) assert.ok(read(page).includes('<PricingCards'), `${page} uses PricingCards`);

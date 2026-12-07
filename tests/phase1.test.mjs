@@ -26,7 +26,7 @@ test('no "Most Popular" badge, popular styling or unattributed competitor pricin
 });
 
 test('buyer descriptors on every plan; Core says Best for growing crews', () => {
-  assert.deepEqual(PLAN_METADATA.map((p) => p.buyer), ['For the owner-operator', 'Best for growing crews', 'For multi-crew operations', 'For operations that run on numbers', 'For high-volume or multi-location companies']);
+  assert.deepEqual(PLAN_METADATA.map((p) => p.buyer), ['For the owner-operator', 'For small crews getting organized', 'Best for growing crews', 'For multi-crew operations', 'For operations that run on numbers', 'For high-volume or multi-location companies']);
 });
 
 test('"Priced per company." is followed by a space in the markup', () => {
@@ -61,7 +61,7 @@ test('JSON-LD: organization, software offers match plans, FAQ matches the visibl
   assert.equal(org.logo, 'https://zerbiq.com/og-image.png');
   const sw = softwareApplicationJsonLd();
   assert.deepEqual(sw.offers.map((o) => o.name), PLAN_METADATA.map((p) => p.name));
-  assert.deepEqual(sw.offers.filter((o) => o.price).map((o) => o.price), ['39', '129', '209', '349']);
+  assert.deepEqual(sw.offers.filter((o) => o.price).map((o) => o.price), ['39', '79', '129', '209', '349']);
   assert.ok(!('aggregateRating' in sw) && !('sameAs' in org));
   const faq = faqPageJsonLd(HOME_FAQ);
   assert.equal(faq.mainEntity.length, 8);
@@ -77,6 +77,6 @@ test('/vs pages are drafts only: no route, not in the sitemap, disclaimer on eac
   for (const s of ['jobber', 'housecall-pro', 'servicetitan']) {
     const t = read(`docs/drafts/vs/${s}.md`);
     assert.ok(t.includes(disclaimer), s);
-    assert.ok(!/\$\d/.test(t.replace(/\$39|\$129|\$209|\$349/g, '')), `${s}: no competitor prices`);
+    assert.ok(!/\$\d/.test(t.replace(/\$39|\$79|\$129|\$209|\$349/g, '')), `${s}: no competitor prices`);
   }
 });

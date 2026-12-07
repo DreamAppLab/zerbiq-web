@@ -6,17 +6,24 @@ import StorageAddon from '@/components/StorageAddon';
 import WhiteGloveAddon from '@/components/WhiteGloveAddon';
 import PaymentsStayYours from '@/components/PaymentsStayYours';
 import Link from 'next/link';
-import { WEEKLY_VISITS_FAQ, ANNUAL_SAVINGS_LABEL, ENTERPRISE_FROM_MONTHLY_PRICE, MOBILE_TEAM_VIEW_NOTE, WHITE_GLOVE_DESCRIPTION, AI_ASSISTANT_NAME, TEXTING_FAQ_ANSWER, TEXTING_FAQ_SHORT, TEXTING_EXPLAINER_HREF, TEXTING_EXPLAINER_LINK_LABEL, WHITE_GLOVE_PRICES_SENTENCE, STORAGE_PACKS_SENTENCE, STORAGE_CAPACITY_SENTENCE, TOP_SELF_SERVE_WEEKLY_VISITS, STORAGE_ASSUMPTION_NOTE, PAYMENTS_STAY_YOURS_TEXT, PAYMENT_PROCESSORS_NOTE, storageIncludedLabel, assistantQuestionsLabel } from '@/lib/planData';
+import { WEEKLY_VISITS_FAQ, ANNUAL_SAVINGS_LABEL, ENTERPRISE_FROM_MONTHLY_PRICE, MOBILE_TEAM_VIEW_NOTE, WHITE_GLOVE_DESCRIPTION, AI_ASSISTANT_NAME, TEXTING_FAQ_ANSWER, TEXTING_FAQ_SHORT, TEXTING_EXPLAINER_HREF, TEXTING_EXPLAINER_LINK_LABEL, WHITE_GLOVE_PRICES_SENTENCE, STORAGE_PACKS_SENTENCE, STORAGE_CAPACITY_SENTENCE, TOP_SELF_SERVE_WEEKLY_VISITS, weeklyVisitsLabel, STORAGE_ASSUMPTION_NOTE, PAYMENTS_STAY_YOURS_TEXT, PAYMENT_PROCESSORS_NOTE, storageIncludedLabel, assistantQuestionsLabel } from '@/lib/planData';
 import { brandify } from '@/components/ZerbiqBrand';
 import { pageMetadata } from '@/lib/seo.mjs';
 import JsonLd from '@/components/JsonLd';
 import { faqPageJsonLd, softwareApplicationJsonLd } from '@/lib/schema.mjs';
 import { PLAN_METADATA } from '@/lib/planData';
 
+// A plan's monthly price from the one plan list ("79"), for the Crew vs Core answer
+const planPrice = (name) => PLAN_METADATA.find((p) => p.name === name).monthlyPrice;
+
 const FAQ = [
   {
     q: 'How many users are included?',
-    a: 'Solo includes 1 user. Core, Field, Command, and Enterprise include unlimited users — owners, office staff, and every tech in the field — at one flat price. No per-seat fees.',
+    a: 'Solo includes 1 user. Crew, Core, Field, Command, and Enterprise include unlimited users — owners, office staff, and every tech in the field — at one flat price. No per-seat fees.',
+  },
+  {
+    q: 'What is the difference between Crew and Core?',
+    a: `Crew and Core have the same features. The difference is how much room you get. Crew is $${planPrice('Crew')} a month and includes ${weeklyVisitsLabel('Crew')}, ${storageIncludedLabel('Crew')} of photo and video storage, and ${assistantQuestionsLabel('Crew')} ZerbIQ questions a month. Core is $${planPrice('Core')} a month and includes ${weeklyVisitsLabel('Core')}, ${storageIncludedLabel('Core')} of storage, and ${assistantQuestionsLabel('Core')} questions a month. Both include unlimited users and one location.`,
   },
   ...WEEKLY_VISITS_FAQ,
   {
@@ -51,7 +58,7 @@ const FAQ = [
   },
   {
     q: 'Is the AI assistant included?',
-    a: `Yes. The ${AI_ASSISTANT_NAME} is included on every plan. Ask about your business in plain English and get an answer. Each plan has a monthly question allowance: Solo ${assistantQuestionsLabel('Solo')}, Core ${assistantQuestionsLabel('Core')}, Field ${assistantQuestionsLabel('Field')}, Command ${assistantQuestionsLabel('Command')}. Enterprise questions are quoted.`,
+    a: `Yes. The ${AI_ASSISTANT_NAME} is included on every plan. Ask about your business in plain English and get an answer. Each plan has a monthly question allowance: Solo ${assistantQuestionsLabel('Solo')}, Crew ${assistantQuestionsLabel('Crew')}, Core ${assistantQuestionsLabel('Core')}, Field ${assistantQuestionsLabel('Field')}, Command ${assistantQuestionsLabel('Command')}. Enterprise questions are quoted.`,
   },
   {
     q: 'Does it work with QuickBooks?',
@@ -63,7 +70,7 @@ const FAQ = [
   },
   {
     q: 'What does the customer portal include?',
-    a: 'Every plan — Solo, Core, Field, Command, and Enterprise — includes a customer portal. The portal has no add-ons and no upcharges. Your customers sign in with a one-time secure link or code (no password required) and can view their service history with visit photos, see upcoming jobs, view and pay invoices online, submit service requests, and update their contact and communication preferences. The portal also shows quote approval on every plan, so customers can approve estimates with one tap.',
+    a: 'Every plan — Solo, Crew, Core, Field, Command, and Enterprise — includes a customer portal. The portal has no add-ons and no upcharges. Your customers sign in with a one-time secure link or code (no password required) and can view their service history with visit photos, see upcoming jobs, view and pay invoices online, submit service requests, and update their contact and communication preferences. The portal also shows quote approval on every plan, so customers can approve estimates with one tap.',
   },
   {
     q: 'Do I need a payment processor to use the customer portal?',
@@ -75,7 +82,7 @@ const FAQ = [
   },
   {
     q: 'How much storage is included?',
-    a: `Job photos and videos are stored with your account. Included storage: Solo ${storageIncludedLabel('Solo')}, Core ${storageIncludedLabel('Core')}, Field ${storageIncludedLabel('Field')}, Command ${storageIncludedLabel('Command')}, Enterprise unlimited. ${STORAGE_CAPACITY_SENTENCE} ${STORAGE_PACKS_SENTENCE} ${STORAGE_ASSUMPTION_NOTE}`,
+    a: `Job photos and videos are stored with your account. Included storage: Solo ${storageIncludedLabel('Solo')}, Crew ${storageIncludedLabel('Crew')}, Core ${storageIncludedLabel('Core')}, Field ${storageIncludedLabel('Field')}, Command ${storageIncludedLabel('Command')}, Enterprise unlimited. ${STORAGE_CAPACITY_SENTENCE} ${STORAGE_PACKS_SENTENCE} ${STORAGE_ASSUMPTION_NOTE}`,
   },
   {
     q: 'Is my data secure?',
@@ -89,7 +96,7 @@ const FAQ = [
 
 export const metadata = pageMetadata({
   title: 'Zerbiq Pricing: Flat Company Pricing, Unlimited Users',
-  description: 'Plans from $39/mo. One flat price per company, unlimited users on Core and up, no per-seat fees, no transaction fees. Start a 14-day free trial.',
+  description: 'Plans from $39/mo. One flat price per company, unlimited users on Crew and up, no per-seat fees, no transaction fees. Start a 14-day free trial.',
   path: '/pricing',
 });
 
@@ -113,7 +120,7 @@ export default function PricingPage() {
             One price for your whole company.
           </h1>
           <p style={{ color: 'var(--color-white-60)', fontSize: 17, lineHeight: 1.7, margin: 0 }}>
-            Plans are sized by completed visits per week, not by headcount. Core and up include unlimited users. No per-seat fees and no transaction fees. Pick the plan that fits and scale when you&apos;re ready. Texting is the one optional add-on, and its prices are listed below.
+            Plans are sized by completed visits per week, not by headcount. Crew and up include unlimited users. No per-seat fees and no transaction fees. Pick the plan that fits and scale when you&apos;re ready. Texting is the one optional add-on, and its prices are listed below.
           </p>
         </div>
       </section>
@@ -197,7 +204,7 @@ export default function PricingPage() {
               className="pricing-page-banner-subtitle"
               style={{ color: 'rgba(255,255,255,0.7)', fontSize: 16, lineHeight: 1.65, margin: '0 auto 24px', maxWidth: 560, position: 'relative', textAlign: 'center' }}
             >
-              Core and above: one flat price for your whole team, no matter how many people you add. Solo is one user.
+              Crew and above: one flat price for your whole team, no matter how many people you add. Solo is one user.
             </p>
             <div className="pricing-page-strike-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16, position: 'relative', justifyContent: 'center' }}>
               {[
@@ -219,7 +226,7 @@ export default function PricingPage() {
               className="pricing-page-confirm-badge"
               style={{ display: 'inline-block', background: 'rgba(61,92,255,0.15)', border: '1px solid rgba(61,92,255,0.4)', borderRadius: 8, padding: '8px 16px', fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 20, position: 'relative', boxSizing: 'border-box' }}
             >
-              ✓ Core and above: unlimited owners, office staff, techs, and seasonal workers — one price
+              ✓ Crew and above: unlimited owners, office staff, techs, and seasonal workers — one price
             </div>
             <p
               className="pricing-page-banner-bottom"

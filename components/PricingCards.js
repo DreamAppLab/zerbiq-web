@@ -43,22 +43,27 @@ const PLAN_INCLUDED = {
     'Personalized shortcuts bar',
     assistantQuestionsFeatureLabel('Solo'),
   ],
-  Core: [
+  Crew: [
     'Everything in Solo',
     'Unlimited team members',
     'Team messaging (staff-to-staff)',
+    'Route optimization & Rebalance all routes (Route Intelligence)',
+    'Vehicles, trailers, equipment, tools & mileage',
+    'Daily truck inspections and checklists',
+    'Maintenance scheduling',
+    'Embeddable lead capture form',
+    'The same features as Core, sized for a smaller week of visits',
+    assistantQuestionsFeatureLabel('Crew'),
+  ],
+  Core: [
+    `Everything in Crew, with more room: ${weeklyVisitsLabel('Core')}, more storage and more questions`,
     assistantQuestionsFeatureLabel('Core'),
   ],
   Field: [
     'Everything in Core',
-    'Route optimization & Rebalance all routes (Route Intelligence)',
-    'Vehicles, trailers, equipment, tools & mileage',
-    'Daily truck inspections and checklists',
     'Commissions & per-job team pay',
-    'Leads inbox & pipeline',
+    'Leads inbox & pipeline, with quote follow-ups',
     'Subcontractor management',
-    'Maintenance scheduling',
-    'Embeddable lead capture form',
     'Employee asset checkout',
     assistantQuestionsFeatureLabel('Field'),
   ],
@@ -261,11 +266,11 @@ export default function PricingCards() {
         </p>
       </div>
 
-      {/* Cards grid — 5 across on desktop, stacked on mobile */}
+      {/* Cards grid — 3 across (two rows of three plans) on desktop, stacked on mobile */}
       <style>{`
         .pricing-cards-grid {
           display: grid;
-          grid-template-columns: repeat(5, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 14px;
           align-items: stretch;
         }
