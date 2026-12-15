@@ -3,8 +3,13 @@ import ZIcon from './ZIcon';
 import ZerbiqBrand from '@/components/ZerbiqBrand';
 import { SIGN_IN_HREF, SUPPORT_EMAIL, FOUNDER_NAME, FOUNDER_EMAIL, FOUNDER_EMAIL_HREF, activeStoreLinks } from '@/lib/siteConfig.mjs';
 
-export default function Footer() {
+/**
+ * newTab (the landing pages /lawn and /lawnservice): every site link opens in a new tab, so a visitor
+ * can always get back to the landing page. Email links are left as they are.
+ */
+export default function Footer({ newTab = false } = {}) {
   const storeLinks = activeStoreLinks();
+  const tab = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   return (
     <footer
       style={{
@@ -27,7 +32,7 @@ export default function Footer() {
         >
           {/* Logo + tagline */}
           <div>
-            <Link
+            <Link {...tab}
               href="/"
               className="link-muted"
               style={{
@@ -67,25 +72,26 @@ export default function Footer() {
               alignItems: 'center',
             }}
           >
-            <Link href="/about" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+            <Link {...tab} href="/about" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               About
             </Link>
-            <Link href="/features" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+            <Link {...tab} href="/features" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Features
             </Link>
-            <Link href="/pricing" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+            <Link {...tab} href="/pricing" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Pricing
             </Link>
-            <Link href="/compare" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+            <Link {...tab} href="/compare" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Compare
             </Link>
-            <Link href="/blog" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+            <Link {...tab} href="/blog" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Blog
             </Link>
-            <Link href="/changelog" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+            <Link {...tab} href="/changelog" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Changelog
             </Link>
             <a
+              {...tab}
               href={SIGN_IN_HREF}
               className="link-muted"
               style={{ fontSize: 14, fontWeight: 500 }}
@@ -113,10 +119,10 @@ export default function Footer() {
                 ))}
               </span>
             )}
-            <Link href="/support" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+            <Link {...tab} href="/support" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Support
             </Link>
-            <Link href="/contact" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
+            <Link {...tab} href="/contact" className="link-muted" style={{ fontSize: 14, fontWeight: 500 }}>
               Contact
             </Link>
           </nav>
@@ -147,21 +153,21 @@ export default function Footer() {
             © 2026 <ZerbiqBrand /> LLC. All rights reserved.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px' }}>
-            <Link
+            <Link {...tab}
               href="/legal/tos"
               className="link-muted"
               style={{ fontSize: 13 }}
             >
               Terms of Service
             </Link>
-            <Link
+            <Link {...tab}
               href="/legal/privacy"
               className="link-muted"
               style={{ fontSize: 13 }}
             >
               Privacy Policy
             </Link>
-            <Link
+            <Link {...tab}
               href="/legal/dpa"
               className="link-muted"
               style={{ fontSize: 13 }}

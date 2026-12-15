@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import ZIcon from '@/components/ZIcon';
 import ZerbiqBrand, { brandify } from '@/components/ZerbiqBrand';
 import { pageMetadata } from '@/lib/seo.mjs';
+import LawnFeatures from '../lawn/LawnFeatures';
 import { FOUNDER_NAME, FOUNDER_PHONE, FOUNDER_PHONE_HREF, SUPPORT_EMAIL, lawnServiceSignupHref } from '@/lib/siteConfig.mjs';
 
 export const metadata = pageMetadata({
@@ -27,15 +28,6 @@ const WE_DO = [
   'Set up invoicing and payments',
   'Add your crew',
   'Walk you through the rest',
-];
-
-const CHECKLIST = [
-  'Schedule jobs',
-  'Build routes',
-  'Send invoices',
-  'Track payments',
-  'Manage your crew',
-  'Customer history',
 ];
 
 const STEPS = [
@@ -125,22 +117,13 @@ export default function LawnServicePage() {
             </div>
           </section>
 
-          <section className="lawn-section lawn-section-tight" aria-labelledby="lawnservice-juggling-title">
+          <LawnFeatures id="lawnservice-features-title" />
+
+          <section className="lawn-section lawn-section-tight" aria-label="Pricing">
             <div className="lawn-wrap">
-              <h2 id="lawnservice-juggling-title" className="lawn-h2 lawn-h2-small">
-                Stop juggling apps.
-              </h2>
-              <p className="lawn-body">Notes, texts and paper invoices, all in one place.</p>
-              <ul className="lawn-checklist">
-                {CHECKLIST.map((item) => (
-                  <li key={item}>
-                    <CheckIcon />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="lawn-body">Tell us about your company when you sign up, and Zerbiq recommends the plan that fits.</p>
               <p className="lawn-more-plans">
-                <Link href="/pricing">See plan details and pricing.</Link>
+                <Link href="/pricing" target="_blank" rel="noopener noreferrer">See plan details and pricing.</Link>
               </p>
             </div>
           </section>
@@ -187,7 +170,7 @@ export default function LawnServicePage() {
           </section>
         </main>
       </div>
-      <Footer />
+      <Footer newTab />
     </>
   );
 }

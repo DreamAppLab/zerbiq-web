@@ -75,3 +75,46 @@ test('same green and tan look: only the lawn- styles, self-hosted font; no track
     assert.ok(!/gtag|googletagmanager|dataLayer|analytics|fbq|next\/script|localStorage|document\.cookie/i.test(read(f)), f);
   }
 });
+
+// ── feature grid and new-tab links (both landing pages) ────────────────────
+const { default: LawnPage } = await import('../app/lawn/page.js');
+const { default: Footer } = await import('../components/Footer.js');
+const { LAWN_FEATURES } = await import('../app/lawn/LawnFeatures.js');
+const pages = { '/lawn': renderToStaticMarkup(createElement(LawnPage)), '/lawnservice': html };
+const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+
+test('feature grid: 12 tiles with an icon, a name and a line, then "And much more" and the features page in a new tab', () => {
+  assert.equal(LAWN_FEATURES.length, 12);
+  for (const [path, page] of Object.entries(pages)) {
+    const tiles = [...page.matchAll(/<li class="lawn-feature">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+    assert.equal(tiles.length, 12, path);
+    for (const t of tiles) {
+      assert.ok(t.includes('<svg') && t.includes('aria-hidden="true"'), `${path}: decorative icon`);
+      assert.match(t, /lawn-feature-name">[^<]+</, path);
+      assert.match(t, /lawn-feature-line">[^<]+</, path);
+    }
+    assert.ok(plain(page).includes('And much more. See all features'), path);
+    assert.match(page, /<a href="\/features" target="_blank" rel="noopener noreferrer" class="lawn-features-link">See all features<\/a>/, path);
+  }
+});
+
+test('landing pages: every footer site link opens in a new tab; email and phone links do not', () => {
+  for (const [path, page] of Object.entries(pages)) {
+    const footer = page.slice(page.indexOf('<footer'));
+    const links = [...footer.matchAll(/<a ([^>]*)>/g)].map((m) => m[1]);
+    assert.ok(links.length >= 10, path);
+    for (const a of links) {
+      const href = a.match(/href="([^"]+)"/)[1];
+      if (/^(mailto|tel):/.test(href)) assert.ok(!a.includes('target='), `${path} ${href}`);
+      else assert.ok(a.includes('target="_blank"') && a.includes('rel="noopener noreferrer"'), `${path} ${href}`);
+    }
+  }
+});
+
+test('the rest of the site keeps its footer links in the same tab', () => {
+  const footer = renderToStaticMarkup(createElement(Footer));
+  for (const href of ['/about', '/features', '/pricing', '/blog', '/legal/tos']) {
+    const a = footer.match(new RegExp(`<a [^>]*href="${href}"[^>]*>`))[0];
+    assert.ok(!a.includes('target='), href);
+  }
+});

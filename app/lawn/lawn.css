@@ -537,3 +537,75 @@
     transition: none;
   }
 }
+
+/* Feature grid (app/lawn/LawnFeatures.js): white tiles on cream, green ink, lime icon disc. */
+.lawn-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.lawn-feature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: start;
+  padding: 16px;
+  background: var(--lawn-white);
+  border: 1px solid rgba(18, 55, 42, 0.14);
+  border-radius: 12px;
+}
+.lawn-feature-icon {
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--lawn-lime);
+  color: var(--lawn-green);
+}
+.lawn-feature-name {
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.lawn-feature-line {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--lawn-ink-soft);
+}
+.lawn-features-more {
+  margin: 20px 0 0;
+  font-size: 18px;
+}
+.lawn-features-more-title {
+  font-family: var(--lawn-heading);
+  font-weight: 700;
+}
+.lawn-features-link {
+  color: var(--lawn-green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lawn-features-note {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--lawn-ink-soft);
+}
+@media (min-width: 560px) {
+  .lawn-features {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 960px) {
+  .lawn-features {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
