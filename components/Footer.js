@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import ZIcon from './ZIcon';
 import ZerbiqBrand from '@/components/ZerbiqBrand';
+import CookiePreferencesLink from '@/components/CookiePreferencesLink';
 import { SIGN_IN_HREF, SUPPORT_EMAIL, FOUNDER_NAME, FOUNDER_EMAIL, FOUNDER_EMAIL_HREF, activeStoreLinks } from '@/lib/siteConfig.mjs';
 
 export default function Footer() {
@@ -168,6 +169,7 @@ export default function Footer() {
             >
               Data Processing Addendum
             </Link>
+            <CookiePreferencesLink className="link-muted" style={{ fontSize: 13 }} />
           </div>
         </div>
       </div>

@@ -1,3 +1,17 @@
+# Update, December 14, 2026 (PROPOSED, NOT PUBLISHED: Google Ads measurement and cookie consent)
+
+Status: the wording below is only a proposal. It is NOT in the live Privacy Policy, subprocessor list, DPA or PDFs. Phase 1 code adds a cookie banner and loads the Google Ads tag (AW-18635763502) only after a visitor accepts. It must not go to production until Eddie and the attorney approve the wording and it is published with the code.
+
+Full proposed wording, with the open questions for the attorney: docs/drafts/google-ads-privacy.md. Summary:
+
+- Privacy Policy Section 6: remove the sentence "We do not “share” personal information for cross-context behavioral advertising, process personal information for targeted advertising..." and add a paragraph on advertising measurement on zerbiq.com (consent-only; Google receives page, ad click id, cookie ids, IP, browser; no name, email, phone or Customer Data; GPC treated as decline).
+- Privacy Policy Section 7: replace "We do not use third-party advertising or cross-site tracking cookies." with a description of the consent-only Google advertising cookies, the zerbiq_consent cookie (12 months) and the footer "Cookie Preferences" link.
+- Subprocessor list: new entry "Google LLC (Google Ads measurement)".
+- Questions for you: is this "sharing" or "targeted advertising" under CCPA/CPRA and other state laws, and is a "Do Not Sell or Share" link needed; EU/UK consent wording; whether the subprocessor entry belongs in the list shared with the DPA.
+- Crisp live chat is unchanged but loads for every visitor with no consent gate; flagged for separate review (see the draft file).
+
+---
+
 # Update, December 7, 2026 (Crew plan added; current plan sizes)
 
 Current plans: Solo $39, Crew $79, Core $129, Field $209, Command $349, Enterprise quoted (from $599 a month). Weekly completed-visits allowance: Solo 125, Crew 250, Core 500, Field 1,000, Command 2,000 (Enterprise: above 2,000, quoted). Core's allowance was raised from 350 to 500 and the Crew plan was added on December 6, 2026 (PR #58). The 150% for 4 weeks in a row plan-move rule is unchanged. The entries below are kept as a record and name the plans and allowances as they were on their dates (for example, "Solo 125, Core 350, Field 1,000, Command 2,000" in the November 19 entry).

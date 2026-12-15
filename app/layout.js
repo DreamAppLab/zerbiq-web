@@ -6,6 +6,7 @@ import './globals.css';
 import HeroBackground from '@/components/HeroBackground';
 import { SITE_URL } from '@/lib/seo.mjs';
 import JsonLd from '@/components/JsonLd';
+import ConsentManager from '@/components/ConsentManager';
 import { organizationJsonLd } from '@/lib/schema.mjs';
 
 const CRISP_WEBSITE_ID = 'a728346f-c12b-436e-a52b-5d163679c612';
@@ -40,6 +41,8 @@ export default function RootLayout({ children }) {
         <JsonLd data={organizationJsonLd()} />
         <HeroBackground />
         {children}
+        {/* Cookie banner and the Google Ads tag (loads only after Accept; lib/consent.mjs) */}
+        <ConsentManager />
         {/* Crisp live chat — visitor tracking + chat widget, zerbiq.com's own Crisp website */}
         <Script id="crisp-chat" strategy="afterInteractive">
           {`window.$crisp = [];
