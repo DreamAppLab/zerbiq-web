@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import ZIcon from '@/components/ZIcon';
 import ZerbiqBrand, { brandify } from '@/components/ZerbiqBrand';
 import { pageMetadata } from '@/lib/seo.mjs';
+import LawnFeatures from './LawnFeatures';
 import { FOUNDER_NAME, FOUNDER_PHONE, FOUNDER_PHONE_HREF, PRIMARY_CTA_LABEL, SUPPORT_EMAIL } from '@/lib/siteConfig.mjs';
 import LawnSetupCodeForm from './LawnSetupCodeForm';
 import LawnSignupLink from './LawnSignupLink';
@@ -110,6 +111,8 @@ export default function LawnPage() {
             </div>
           </section>
 
+          <LawnFeatures id="lawn-features-title" />
+
           <section className="lawn-section lawn-section-tight" aria-labelledby="lawn-pricing-title">
             <div className="lawn-wrap">
               <h2 id="lawn-pricing-title" className="lawn-h2 lawn-h2-small">
@@ -122,7 +125,7 @@ export default function LawnPage() {
                 {PRIMARY_CTA_LABEL}
               </LawnSignupLink>
               <p className="lawn-more-plans">
-                <Link href="/pricing">See plan details and pricing.</Link>
+                <Link href="/pricing" target="_blank" rel="noopener noreferrer">See plan details and pricing.</Link>
               </p>
             </div>
           </section>
@@ -169,7 +172,7 @@ export default function LawnPage() {
           </section>
         </main>
       </div>
-      <Footer />
+      <Footer newTab />
     </>
   );
 }
