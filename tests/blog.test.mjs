@@ -26,6 +26,7 @@ import {
 import { SITE_URL, pageMetadata } from '../lib/seo.mjs';
 import { POSTS_D } from '../lib/blog/posts-d.mjs';
 import { DEMO_URL } from '../lib/siteConfig.mjs';
+import { llmsTxt } from '../lib/llms.mjs';
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 const LAST_ALLOWED_DATE = '2027-02-18'; // the last post of the scheduled lawn care series; later dates must be added on purpose
@@ -243,7 +244,10 @@ test('Atom feed lists every post; llms.txt points at the blog and key pages', ()
   for (const p of livePosts()) assert.ok(feed.includes(`<id>${postUrl(p.slug)}</id>`), `${p.slug} in feed`);
   assert.ok(feed.startsWith('<?xml'));
   assert.ok(read('app/blog/feed.xml/route.js').includes('atomFeed()'));
-  const llms = read('public/llms.txt');
+  const llms = llmsTxt();
+  assert.ok(read('app/llms.txt/route.js').includes('llmsTxt()'));
+  for (const p of livePosts()) assert.ok(llms.includes(`${SITE_URL}/blog/${p.slug})`), `llms.txt lists ${p.slug}`);
+  assert.ok(!llmsTxt([]).includes('/blog/'+'x-'), 'only the posts passed in are listed');
   for (const path of ['/blog', '/blog/feed.xml', '/features', '/pricing']) {
     assert.ok(llms.includes(`${SITE_URL}${path})`), `llms.txt lists ${path}`);
   }
